@@ -1,0 +1,21 @@
+table Dates
+	dataCategory: Time
+	lineageTag: b41eafe0-b409-4ccf-9386-6c5f04f120d7
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 253cf5bf-1788-49e7-a4c3-99241a6cebc1
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dates = calculated
+		mode: import
+		source = CALENDAR ( DATE ( 2025, 11, 1 ), DATE ( 2027, 3, 31 ) )
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,236 @@
+table Measures
+	lineageTag: e6b8fe4f-4eb0-4385-9869-2db4ba80bb4b
+
+	measure 'Receipt Lines' = ```
+			COUNTROWS ( Receipts )
+		```
+		formatString: #,0
+		displayFolder: Accuracy
+		lineageTag: 039cbf94-759e-4a11-95e3-baff9f5f47e7
+
+	measure 'Conforming Lines' = ```
+			COUNTROWS (
+			    FILTER (
+			        Receipts,
+			        Receipts[qty_received] = RELATED ( PurchaseOrders[qty_ordered] )
+			            && ISBLANK ( Receipts[variance_reason] )
+			    )
+			)
+		```
+		formatString: #,0
+		displayFolder: Accuracy
+		lineageTag: 680f0f21-fb1f-42f7-811d-fb0af63b0b1e
+
+	measure 'Receipt Accuracy' = ```
+			DIVIDE ( [Conforming Lines], [Receipt Lines] )
+		```
+		formatString: 0.00%
+		displayFolder: Accuracy
+		lineageTag: d5121bdb-3632-4648-b930-6241d63864a3
+
+	measure 'Ordered Value' = ```
+			SUMX (
+			    Receipts,
+			    RELATED ( PurchaseOrders[qty_ordered] ) * Receipts[unit_cost_gbp]
+			)
+		```
+		formatString: "£"#,0.00
+		displayFolder: Value
+		lineageTag: 26ac5727-be1b-48f7-9f52-5c90e7bf3b31
+
+	measure 'Variance Value' = ```
+			SUMX (
+			    Receipts,
+			    ABS ( RELATED ( PurchaseOrders[qty_ordered] ) - Receipts[qty_received] )
+			        * Receipts[unit_cost_gbp]
+			)
+		```
+		formatString: "£"#,0.00
+		displayFolder: Value
+		lineageTag: bf4f1269-2a8e-47dc-b246-d694a6dd01e9
+
+	measure 'Variance Rate' = ```
+			DIVIDE ( [Variance Value], [Ordered Value] )
+		```
+		formatString: 0.00%
+		displayFolder: Value
+		lineageTag: 0534ceae-af6a-403d-afce-c2a92e4926d4
+
+	measure 'Value at Risk' = ```
+			[Variance Value]
+		```
+		formatString: "£"#,0.00
+		displayFolder: Value
+		lineageTag: 72e11329-d4dd-4094-8a62-1a59ed69dbe2
+
+	measure 'Rolling 4 Week Variance Rate' = ```
+			VAR WindowEnd = MAX ( Dates[Date] )
+			VAR WindowStart = WindowEnd - 27
+			RETURN
+			DIVIDE (
+			    CALCULATE (
+			        [Variance Value],
+			        DATESBETWEEN ( Dates[Date], WindowStart, WindowEnd )
+			    ),
+			    CALCULATE (
+			        [Ordered Value],
+			        DATESBETWEEN ( Dates[Date], WindowStart, WindowEnd )
+			    )
+			)
+		```
+		formatString: 0.00%
+		displayFolder: Value
+		lineageTag: dddf469a-efe8-4574-b547-c926deaeb119
+
+	measure 'Variance Value WoW' = ```
+			VAR CurrentValue = [Variance Value]
+			VAR PriorValue =
+			    CALCULATE (
+			        [Variance Value],
+			        DATEADD ( Dates[Date], -7, DAY )
+			    )
+			RETURN
+			CurrentValue - PriorValue
+		```
+		formatString: "£"#,0.00
+		displayFolder: Value
+		lineageTag: e12361cf-ca95-4a89-87aa-d83588221436
+
+	measure 'Volume Rank' = ```
+			RANKX (
+			    ALL ( Suppliers[supplier_id] ),
+			    [Receipt Lines],
+			    ,
+			    DESC,
+			    SKIP
+			)
+		```
+		formatString: 0
+		displayFolder: Suppliers
+		lineageTag: 5c07a683-aec4-417e-8762-21f2b82abac9
+
+	measure 'Value Rank' = ```
+			RANKX (
+			    ALL ( Suppliers[supplier_id] ),
+			    [Value at Risk],
+			    ,
+			    DESC,
+			    SKIP
+			)
+		```
+		formatString: 0
+		displayFolder: Suppliers
+		lineageTag: 76b26ab9-736f-478b-96f6-760d557cc49c
+
+	measure 'Discrepancy Lines' = ```
+			CALCULATE (
+			    COUNTROWS ( Receipts ),
+			    NOT ISBLANK ( Receipts[variance_reason] )
+			)
+		```
+		formatString: #,0
+		displayFolder: Discrepancy
+		lineageTag: d6b68deb-63d2-42be-9811-1e4bde13b5df
+
+	measure 'Reason Value Share' = ```
+			DIVIDE (
+			    [Variance Value],
+			    CALCULATE (
+			        [Variance Value],
+			        ALL ( Receipts[variance_reason] ),
+			        NOT ISBLANK ( Receipts[variance_reason] )
+			    )
+			)
+		```
+		formatString: 0.00%
+		displayFolder: Discrepancy
+		lineageTag: 616f55ab-0a63-4193-bfd2-9b4cbd8cea32
+
+	measure 'Never Arrived Lines' = ```
+			VAR AsOf = MAX ( ReportParameters[as_of_date] )
+			VAR ReceivedIds = VALUES ( Receipts[po_line_id] )
+			RETURN
+			COUNTROWS (
+			    FILTER (
+			        PurchaseOrders,
+			        PurchaseOrders[expected_date] <= AsOf
+			            && NOT ( PurchaseOrders[po_line_id] IN ReceivedIds )
+			    )
+			)
+		```
+		formatString: #,0
+		displayFolder: Discrepancy
+		lineageTag: f26952e5-c0a3-4afa-8987-017df0fedda0
+
+	measure 'Never Arrived Value' = ```
+			VAR AsOf = MAX ( ReportParameters[as_of_date] )
+			VAR ReceivedIds = VALUES ( Receipts[po_line_id] )
+			RETURN
+			SUMX (
+			    FILTER (
+			        PurchaseOrders,
+			        PurchaseOrders[expected_date] <= AsOf
+			            && NOT ( PurchaseOrders[po_line_id] IN ReceivedIds )
+			    ),
+			    PurchaseOrders[qty_ordered] * PurchaseOrders[unit_cost_gbp]
+			)
+		```
+		formatString: "£"#,0.00
+		displayFolder: Discrepancy
+		lineageTag: ee46a294-7224-47a5-a876-ee16539e8957
+
+	measure 'On Hand Value' = ```
+			SUMX (
+			    SUMMARIZE (
+			        StockMovements,
+			        StockMovements[sku_id],
+			        StockMovements[batch_number],
+			        StockMovements[expiry_date]
+			    ),
+			    VAR Qty = CALCULATE ( SUM ( StockMovements[qty] ) )
+			    VAR Cost = CALCULATE ( MAX ( StockMovements[unit_cost_gbp] ) )
+			    RETURN IF ( Qty > 0, Qty * Cost, 0 )
+			)
+		```
+		formatString: "£"#,0.00
+		displayFolder: Expiry
+		lineageTag: ccefd634-479c-40c3-82d8-04e1d368966e
+
+	measure 'Short Dated Value' = ```
+			SUMX (
+			    SUMMARIZE (
+			        StockMovements,
+			        StockMovements[sku_id],
+			        StockMovements[batch_number],
+			        StockMovements[expiry_date]
+			    ),
+			    VAR Qty = CALCULATE ( SUM ( StockMovements[qty] ) )
+			    VAR Cost = CALCULATE ( MAX ( StockMovements[unit_cost_gbp] ) )
+			    VAR Expiry = MAX ( StockMovements[expiry_date] )
+			    VAR Horizon = MAX ( ReportParameters[as_of_date] ) + MAX ( ReportParameters[short_dated_days] )
+			    RETURN IF ( Qty > 0 && Expiry <= Horizon, Qty * Cost, 0 )
+			)
+		```
+		formatString: "£"#,0.00
+		displayFolder: Expiry
+		lineageTag: b2ee327a-8a7c-42db-835f-fa0f617c995f
+
+	measure 'Short Dated Exposure' = ```
+			DIVIDE ( [Short Dated Value], [On Hand Value] )
+		```
+		formatString: 0.00%
+		displayFolder: Expiry
+		lineageTag: 315011db-c8fb-4ab7-9f96-8f95b2338ea8
+
+	partition Measures = calculated
+		mode: import
+		source = ROW ( "Measure table", 1 )
+
+	column 'Measure table'
+		dataType: string
+		isHidden
+		lineageTag: 17069261-9abe-495b-85f9-f0ca914b6305
+		summarizeBy: none
+		sourceColumn: 'Measure table'
+
+	annotation PBI_ResultType = Table

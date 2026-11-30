@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Riverside"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1ddcd127-b46f-4f1d-957a-27385b9f5fe4"
+  }
+}

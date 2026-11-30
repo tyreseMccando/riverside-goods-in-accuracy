@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "queries": {
+    "01": "53 weeks, accuracy 0.9359",
+    "02": "annual leakage 241733.22",
+    "03": "5 reasons",
+    "04": "40 suppliers",
+    "05": "short-dated share 0.1002"
+  }
+}

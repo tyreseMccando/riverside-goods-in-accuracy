@@ -1,0 +1,64 @@
+table Suppliers
+	lineageTag: 2f3784a1-28c9-4b4f-9da1-3bd49428403b
+
+	column supplier_id
+		dataType: string
+		isKey
+		lineageTag: 1e61bc36-cb63-451d-8b8c-a57c478f8f3b
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: 6b256d13-8157-4bd4-869c-35d42728779f
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: c2f613a8-5891-46fc-a8e3-1400fd21ec56
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_type
+		dataType: string
+		lineageTag: 5006862e-9953-4ef6-951a-bd22f4c2275d
+		summarizeBy: none
+		sourceColumn: supplier_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column cold_chain_capable
+		dataType: boolean
+		lineageTag: c726bd2e-169c-49a2-9c9a-caa6b96d9de0
+		summarizeBy: none
+		sourceColumn: cold_chain_capable
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: f94428f5-4343-464a-b71a-4e19a16be79f
+		summarizeBy: none
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Suppliers = m
+		mode: import
+		source =
+			let
+			Source = Csv.Document(File.Contents(DataFolder & "suppliers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Promoted, {{"supplier_id", type text}, {"supplier_name", type text}, {"country", type text}, {"supplier_type", type text}, {"cold_chain_capable", type logical}, {"lead_time_days", Int64.Type}})
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

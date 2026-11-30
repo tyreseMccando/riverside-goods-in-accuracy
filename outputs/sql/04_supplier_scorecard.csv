@@ -1,0 +1,41 @@
+supplier_id,supplier_name,supplier_type,country,receipt_lines,conforming_lines,receipt_accuracy,value_at_risk_gbp,ordered_value_gbp,variance_rate,units_ordered,units_received,never_arrived_lines,never_arrived_value_gbp,open_lines,volume_rank,value_rank
+S11,Sable Peak Biologics,Biologics,Switzerland,1636,1432,0.8753,54033.62,1277071.79,0.0423,159834,156785,51,25993.89,9,1,1
+S01,Northwind Generics,Generic manufacturer,United Kingdom,813,797,0.9803,3258.00,656642.88,0.0050,184961,184511,8,4719.46,3,2,20
+S09,Calder Labs,Contract manufacturer,United Kingdom,738,597,0.8089,41774.83,578705.60,0.0722,143609,136014,31,15418.06,6,3,2
+S03,Greystone Hospital Supply,Hospital supply,United Kingdom,730,716,0.9808,4495.77,570369.80,0.0079,160929,159988,10,4630.94,9,4,13
+S21,Lumen Vial Systems,Sterile manufacturer,Germany,705,677,0.9603,6707.45,577435.63,0.0116,81698,81432,10,6889.08,2,5,8
+S07,Beacon Hill Medical,Wholesaler,United Kingdom,692,668,0.9653,5340.43,547801.43,0.0097,136041,134723,8,5338.12,5,6,10
+S02,Fenn & Birch Healthcare,Wholesaler,Ireland,660,645,0.9773,3688.45,488305.91,0.0076,126630,125362,8,5041.09,12,7,18
+S10,Harrowfield Pharma,Generic manufacturer,India,643,563,0.8756,17178.31,483529.02,0.0355,132671,129891,34,19103.04,5,8,3
+S12,Otterwell Contract Manufacturing,Contract manufacturer,United Kingdom,635,563,0.8866,15333.14,474266.60,0.0323,117518,114749,25,15023.93,12,9,5
+S05,Kite & Lantern Wholesale,Wholesaler,United Kingdom,631,614,0.9731,3812.93,486400.00,0.0078,122592,122122,8,3604.63,10,10,17
+S14,Marlowe Steriles,Sterile manufacturer,United Kingdom,626,606,0.9681,4264.31,439724.62,0.0097,65144,64845,10,4811.65,2,11,14
+S04,Yarrow Medical,Generic manufacturer,Germany,625,606,0.9696,3440.93,463091.78,0.0074,135065,134846,7,4421.40,3,12,19
+S08,Hart & Woolley,Wholesaler,France,624,601,0.9631,8200.80,470890.83,0.0174,156235,153691,10,5970.41,3,13,7
+S17,Lowmere Cold Chain,Cold-chain logistics,United Kingdom,610,584,0.9574,8676.65,476556.22,0.0182,73595,71754,11,6462.90,5,14,6
+S06,Elmsworth Generics,Generic manufacturer,Netherlands,600,590,0.9833,1873.98,438681.55,0.0043,137152,136541,6,2807.91,5,15,24
+S13,Quayline Distribution,Wholesaler,Netherlands,551,481,0.8730,15396.72,421502.06,0.0365,121079,118213,32,19416.86,3,16,4
+S34,Newlyn Cold Store,Cold-chain logistics,United Kingdom,308,301,0.9773,652.72,231439.77,0.0028,31491,31373,6,3365.63,0,17,33
+S27,Moorland Injectables,Sterile manufacturer,United Kingdom,303,290,0.9571,1913.38,227127.10,0.0084,24483,24278,5,2595.34,0,18,23
+S22,Coppergate Formulations,Generic manufacturer,United Kingdom,272,261,0.9596,2289.92,209917.54,0.0109,59177,58770,3,2094.83,1,19,22
+S23,Blackthorn Generics,Generic manufacturer,Spain,262,257,0.9809,1493.86,217564.09,0.0069,43234,43059,5,2806.46,3,20,28
+S24,Severnside Logistics,Wholesaler,United Kingdom,231,223,0.9654,1303.41,183458.14,0.0071,47864,47543,4,1982.01,3,21,30
+S16,Kindling API Supply,API supplier,India,218,206,0.9450,4569.94,171869.84,0.0266,43697,42651,7,3257.52,1,22,12
+S18,Ashbourne Parallel Trade,Parallel trade,Ireland,217,209,0.9631,1731.08,163030.57,0.0106,47134,46498,6,4089.26,2,23,25
+S19,Tideswell Nutrition,Nutrition,United Kingdom,193,184,0.9534,1693.72,148841.39,0.0114,43881,43805,3,1434.41,0,24,27
+S20,Pembroke Specials,Specials manufacturer,United Kingdom,165,153,0.9273,3986.56,126069.70,0.0316,32383,31733,4,2940.29,1,25,16
+S15,Redwillow Packaging,Packaging,United Kingdom,156,148,0.9487,814.75,119314.85,0.0068,33617,33509,3,1564.26,2,26,31
+S25,Orchid Glass,Primary packaging,France,138,131,0.9493,1724.82,106568.82,0.0162,34410,33614,3,1322.84,1,27,26
+S28,Plover Bay Pharma,Wholesaler,Ireland,130,128,0.9846,59.95,97495.26,0.0006,41057,40948,2,1205.56,0,28,39
+S32,Amberford Nutrition,Nutrition,United Kingdom,120,114,0.9500,1343.22,105758.23,0.0127,29707,29496,1,493.58,4,29,29
+S33,Rooksbridge Healthcare,Wholesaler,United Kingdom,105,102,0.9714,454.31,72647.25,0.0063,20964,20948,1,1516.36,2,30,35
+S29,Wrenfield Dermatology,Dermatology,France,99,96,0.9697,426.30,76708.41,0.0056,19994,20049,1,385.32,0,31,36
+S26,Dunwich Remedies,Generic manufacturer,United Kingdom,91,90,0.9890,0.00,76902.34,0.0000,20994,20994,1,470.82,0,32,40
+S31,Thistle & Thorn,Herbal,United Kingdom,78,75,0.9615,676.83,59702.88,0.0113,12823,12851,1,314.08,1,33,32
+S39,Ivybridge Medical,Wholesaler,United Kingdom,72,58,0.8056,5259.83,47403.96,0.1110,13957,12226,5,2667.33,0,34,11
+S36,Goldfinch Laboratories,Contract manufacturer,United Kingdom,69,57,0.8261,2691.24,53090.29,0.0507,7178,6832,6,3395.20,0,35,21
+S35,Fairisle Dispensing,Specials manufacturer,United Kingdom,56,54,0.9643,126.90,46398.14,0.0027,11109,11094,1,452.10,2,36,38
+S30,Saltmarsh APIs,API supplier,India,55,53,0.9636,193.02,42565.76,0.0045,9826,9796,1,764.19,0,37,37
+S40,Brindle & Co. Wholesale,Wholesaler,United Kingdom,51,35,0.6863,6207.60,37983.89,0.1634,11069,9581,4,2741.10,2,38,9
+S38,Coracle Pharma,Generic manufacturer,India,50,36,0.7200,4015.39,30422.14,0.1320,12326,9720,5,1994.25,1,39,15
+S37,Westmere Surgical Supply,Hospital supply,Germany,42,37,0.8810,628.15,24669.79,0.0255,7421,7313,3,1285.38,0,40,34

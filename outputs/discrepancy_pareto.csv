@@ -1,0 +1,6 @@
+value_rank,variance_reason,lines,variance_value,line_share,value_share,cumulative_value_share
+1,wrong item,126,94996.81,0.1310,0.3930,0.3930
+2,shortage,338,68555.63,0.3514,0.2836,0.6766
+3,damage,225,46308.37,0.2339,0.1916,0.8682
+4,overage,112,23536.51,0.1164,0.0974,0.9655
+5,paperwork error,161,8335.90,0.1674,0.0345,1.0000

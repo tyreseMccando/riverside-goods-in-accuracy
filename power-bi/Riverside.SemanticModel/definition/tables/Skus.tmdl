@@ -1,0 +1,73 @@
+table Skus
+	lineageTag: 6631adf5-df83-4def-80ba-76324fdf5153
+
+	column sku_id
+		dataType: string
+		isKey
+		lineageTag: 026ed9de-0f10-49ae-a0cf-6788fc4b6dee
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_name
+		dataType: string
+		lineageTag: 3e5af15d-d08b-41fe-9778-68a1bb061da8
+		summarizeBy: none
+		sourceColumn: sku_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column therapeutic_area
+		dataType: string
+		lineageTag: 4cbe0cbb-fcec-4f65-9c57-669255a3fb92
+		summarizeBy: none
+		sourceColumn: therapeutic_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column dosage_form
+		dataType: string
+		lineageTag: 77ccf883-69d5-4878-b412-b85cd0d4d8cc
+		summarizeBy: none
+		sourceColumn: dosage_form
+
+		annotation SummarizationSetBy = Automatic
+
+	column storage_condition
+		dataType: string
+		lineageTag: cd1f43d7-2dd8-43da-9b7c-eb9faa3c3cb7
+		summarizeBy: none
+		sourceColumn: storage_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_life_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 64be7182-d05f-44f7-b8ae-82aa7c3174e9
+		summarizeBy: none
+		sourceColumn: shelf_life_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_unit_cost_gbp
+		dataType: double
+		formatString: "£"#,0.00
+		lineageTag: 9d2b83dc-6616-408c-bd09-5abd3d955a75
+		summarizeBy: none
+		sourceColumn: list_unit_cost_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Skus = m
+		mode: import
+		source =
+			let
+			Source = Csv.Document(File.Contents(DataFolder & "skus.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Promoted, {{"sku_id", type text}, {"sku_name", type text}, {"therapeutic_area", type text}, {"dosage_form", type text}, {"storage_condition", type text}, {"shelf_life_days", Int64.Type}, {"list_unit_cost_gbp", type number}})
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

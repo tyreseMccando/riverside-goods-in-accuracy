@@ -1,0 +1,20 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","Suppliers","Skus","PurchaseOrders","Receipts","StockMovements","ReportParameters"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Dates
+ref table Suppliers
+ref table Skus
+ref table PurchaseOrders
+ref table Receipts
+ref table StockMovements
+ref table ReportParameters
+ref table Measures

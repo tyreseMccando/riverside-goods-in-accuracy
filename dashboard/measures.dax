@@ -1,0 +1,199 @@
+// Riverside DC inbound accuracy — DAX measures
+// Paste into a Power BI model loaded from the CSVs in data/.
+// These measures have not been executed. Power BI Desktop was not available,
+// so the project ships this file and dashboard/dashboard.html instead of a .pbix.
+//
+// Reconciled totals from PostgreSQL (seed 42, as-of 2026-11-29):
+//   Receipt lines              15,000
+//   Receipt accuracy           0.9359
+//   Annual leakage             £241,733.22
+//   Top 3 share of variance    0.4674
+//   Short-dated share          0.1002
+//
+// Model
+//   ReportParameters          one row: as_of_date, period_start, period_end, short_dated_days
+//   Suppliers[supplier_id]    1 — * PurchaseOrders[supplier_id]
+//   Skus[sku_id]              1 — * PurchaseOrders[sku_id]
+//   PurchaseOrders[po_line_id] 1 — * Receipts[po_line_id]
+//   Skus[sku_id]              1 — * StockMovements[sku_id]
+//   Suppliers[supplier_id]    1 — * StockMovements[supplier_id]
+//   Dates[Date]               1 — * Receipts[received_date]     (active)
+//   Dates[Date]               1 — * PurchaseOrders[order_date]  (inactive)
+//   Dates[Date]               1 — * PurchaseOrders[expected_date] (inactive)
+//   Dates[Date]               1 — * StockMovements[movement_date] (inactive)
+// Mark Dates as a date table. Build it with CALENDAR from 2025-11-01 to 2027-03-31
+// so the 90-day horizon past 29 November 2026 is inside the table.
+
+Receipt Lines =
+COUNTROWS ( Receipts )
+
+Conforming Lines =
+COUNTROWS (
+    FILTER (
+        Receipts,
+        Receipts[qty_received] = RELATED ( PurchaseOrders[qty_ordered] )
+            && ISBLANK ( Receipts[variance_reason] )
+    )
+)
+
+Receipt Accuracy =
+DIVIDE ( [Conforming Lines], [Receipt Lines] )
+
+Ordered Value =
+SUMX (
+    Receipts,
+    RELATED ( PurchaseOrders[qty_ordered] ) * Receipts[unit_cost_gbp]
+)
+
+Variance Value =
+SUMX (
+    Receipts,
+    ABS ( RELATED ( PurchaseOrders[qty_ordered] ) - Receipts[qty_received] )
+        * Receipts[unit_cost_gbp]
+)
+
+Variance Rate =
+DIVIDE ( [Variance Value], [Ordered Value] )
+
+// Value at risk on the supplier scorecard is the variance value in supplier context.
+Value at Risk = [Variance Value]
+
+// Four ISO weeks ending on the last visible date. Requires the active
+// relationship Receipts[received_date] → Dates[Date].
+Rolling 4 Week Variance Rate =
+VAR WindowEnd = MAX ( Dates[Date] )
+VAR WindowStart = WindowEnd - 27
+RETURN
+DIVIDE (
+    CALCULATE (
+        [Variance Value],
+        DATESBETWEEN ( Dates[Date], WindowStart, WindowEnd )
+    ),
+    CALCULATE (
+        [Ordered Value],
+        DATESBETWEEN ( Dates[Date], WindowStart, WindowEnd )
+    )
+)
+
+Variance Value WoW =
+VAR CurrentValue = [Variance Value]
+VAR PriorValue =
+    CALCULATE (
+        [Variance Value],
+        DATEADD ( Dates[Date], -7, DAY )
+    )
+RETURN
+CurrentValue - PriorValue
+
+// RANKX skip matches PostgreSQL RANK: ties share a rank and the next rank is skipped.
+Volume Rank =
+RANKX (
+    ALL ( Suppliers[supplier_id] ),
+    [Receipt Lines],
+    ,
+    DESC,
+    SKIP
+)
+
+Value Rank =
+RANKX (
+    ALL ( Suppliers[supplier_id] ),
+    [Value at Risk],
+    ,
+    DESC,
+    SKIP
+)
+
+Discrepancy Lines =
+CALCULATE (
+    COUNTROWS ( Receipts ),
+    NOT ISBLANK ( Receipts[variance_reason] )
+)
+
+Reason Value Share =
+DIVIDE (
+    [Variance Value],
+    CALCULATE (
+        [Variance Value],
+        ALL ( Receipts[variance_reason] ),
+        NOT ISBLANK ( Receipts[variance_reason] )
+    )
+)
+
+Never Arrived Lines =
+VAR AsOf = MAX ( ReportParameters[as_of_date] )
+VAR ReceivedIds = VALUES ( Receipts[po_line_id] )
+RETURN
+COUNTROWS (
+    FILTER (
+        PurchaseOrders,
+        PurchaseOrders[expected_date] <= AsOf
+            && NOT ( PurchaseOrders[po_line_id] IN ReceivedIds )
+    )
+)
+
+Never Arrived Value =
+VAR AsOf = MAX ( ReportParameters[as_of_date] )
+VAR ReceivedIds = VALUES ( Receipts[po_line_id] )
+RETURN
+SUMX (
+    FILTER (
+        PurchaseOrders,
+        PurchaseOrders[expected_date] <= AsOf
+            && NOT ( PurchaseOrders[po_line_id] IN ReceivedIds )
+    ),
+    PurchaseOrders[qty_ordered] * PurchaseOrders[unit_cost_gbp]
+)
+
+On Hand Value =
+SUMX (
+    SUMMARIZE (
+        StockMovements,
+        StockMovements[sku_id],
+        StockMovements[batch_number],
+        StockMovements[expiry_date]
+    ),
+    VAR Qty = CALCULATE ( SUM ( StockMovements[qty] ) )
+    VAR Cost = CALCULATE ( MAX ( StockMovements[unit_cost_gbp] ) )
+    RETURN IF ( Qty > 0, Qty * Cost, 0 )
+)
+
+Short Dated Value =
+SUMX (
+    SUMMARIZE (
+        StockMovements,
+        StockMovements[sku_id],
+        StockMovements[batch_number],
+        StockMovements[expiry_date]
+    ),
+    VAR Qty = CALCULATE ( SUM ( StockMovements[qty] ) )
+    VAR Cost = CALCULATE ( MAX ( StockMovements[unit_cost_gbp] ) )
+    VAR Expiry = MAX ( StockMovements[expiry_date] )
+    VAR Horizon = MAX ( ReportParameters[as_of_date] ) + MAX ( ReportParameters[short_dated_days] )
+    RETURN IF ( Qty > 0 && Expiry <= Horizon, Qty * Cost, 0 )
+)
+
+Short Dated Exposure =
+DIVIDE ( [Short Dated Value], [On Hand Value] )
+
+// Expiry bucket as a calculated column on a batch summary table, if you build one.
+// CASE equivalent:
+//   Expired        expiry <= as_of
+//   1-30 days      expiry <= as_of + 30
+//   31-90 days     expiry <= as_of + short_dated_days
+//   91-180 days    expiry <= as_of + 180
+//   181-365 days   expiry <= as_of + 365
+//   Over 365 days  otherwise
+Expiry Bucket =
+VAR AsOf = MAX ( ReportParameters[as_of_date] )
+VAR Expiry = StockMovements[expiry_date]
+RETURN
+SWITCH (
+    TRUE (),
+    Expiry <= AsOf, "Expired",
+    Expiry <= AsOf + 30, "1-30 days",
+    Expiry <= AsOf + MAX ( ReportParameters[short_dated_days] ), "31-90 days",
+    Expiry <= AsOf + 180, "91-180 days",
+    Expiry <= AsOf + 365, "181-365 days",
+    "Over 365 days"
+)

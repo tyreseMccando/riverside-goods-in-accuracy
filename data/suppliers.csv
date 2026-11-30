@@ -1,0 +1,41 @@
+supplier_id,supplier_name,country,supplier_type,cold_chain_capable,lead_time_days
+S01,Northwind Generics,United Kingdom,Generic manufacturer,false,6
+S02,Fenn & Birch Healthcare,Ireland,Wholesaler,false,5
+S03,Greystone Hospital Supply,United Kingdom,Hospital supply,false,4
+S04,Yarrow Medical,Germany,Generic manufacturer,false,8
+S05,Kite & Lantern Wholesale,United Kingdom,Wholesaler,false,5
+S06,Elmsworth Generics,Netherlands,Generic manufacturer,false,7
+S07,Beacon Hill Medical,United Kingdom,Wholesaler,false,4
+S08,Hart & Woolley,France,Wholesaler,false,9
+S09,Calder Labs,United Kingdom,Contract manufacturer,false,7
+S10,Harrowfield Pharma,India,Generic manufacturer,false,14
+S11,Sable Peak Biologics,Switzerland,Biologics,true,6
+S12,Otterwell Contract Manufacturing,United Kingdom,Contract manufacturer,false,8
+S13,Quayline Distribution,Netherlands,Wholesaler,false,10
+S14,Marlowe Steriles,United Kingdom,Sterile manufacturer,true,6
+S15,Redwillow Packaging,United Kingdom,Packaging,false,5
+S16,Kindling API Supply,India,API supplier,false,16
+S17,Lowmere Cold Chain,United Kingdom,Cold-chain logistics,true,4
+S18,Ashbourne Parallel Trade,Ireland,Parallel trade,false,9
+S19,Tideswell Nutrition,United Kingdom,Nutrition,false,6
+S20,Pembroke Specials,United Kingdom,Specials manufacturer,false,11
+S21,Lumen Vial Systems,Germany,Sterile manufacturer,true,8
+S22,Coppergate Formulations,United Kingdom,Generic manufacturer,false,6
+S23,Blackthorn Generics,Spain,Generic manufacturer,false,9
+S24,Severnside Logistics,United Kingdom,Wholesaler,false,5
+S25,Orchid Glass,France,Primary packaging,false,12
+S26,Dunwich Remedies,United Kingdom,Generic manufacturer,false,7
+S27,Moorland Injectables,United Kingdom,Sterile manufacturer,true,6
+S28,Plover Bay Pharma,Ireland,Wholesaler,false,5
+S29,Wrenfield Dermatology,France,Dermatology,false,8
+S30,Saltmarsh APIs,India,API supplier,false,18
+S31,Thistle & Thorn,United Kingdom,Herbal,false,7
+S32,Amberford Nutrition,United Kingdom,Nutrition,false,6
+S33,Rooksbridge Healthcare,United Kingdom,Wholesaler,false,5
+S34,Newlyn Cold Store,United Kingdom,Cold-chain logistics,true,4
+S35,Fairisle Dispensing,United Kingdom,Specials manufacturer,false,9
+S36,Goldfinch Laboratories,United Kingdom,Contract manufacturer,false,8
+S37,Westmere Surgical Supply,Germany,Hospital supply,false,10
+S38,Coracle Pharma,India,Generic manufacturer,false,15
+S39,Ivybridge Medical,United Kingdom,Wholesaler,false,6
+S40,Brindle & Co. Wholesale,United Kingdom,Wholesaler,false,7

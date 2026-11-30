@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riverside DC inbound accuracy</title>
+<style>
+
+:root {
+  --paper: #efeae1;
+  --card: #fbf8f3;
+  --ink: #1d1915;
+  --muted: #5e574d;
+  --line: #ddd4c6;
+  --pine: #173430;
+  --pine-2: #0f5c56;
+  --rust: #8e3424;
+  --gold: #8a5d12;
+  --good: #1d6b45;
+  --wash: #f3e6dc;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.45 "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+a { color: inherit; }
+header.top {
+  background: var(--pine);
+  color: #f6f1e7;
+  padding: 22px 28px 18px;
+}
+.brand {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.mark {
+  width: 36px; height: 36px;
+  border: 1px solid #d7c7a4;
+  display: grid; place-items: center;
+  font-family: Palatino, "Iowan Old Style", Georgia, serif;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+h1 {
+  font-family: Palatino, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1;
+  margin: 0;
+}
+.eyebrow { letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; color: #d7c7a4; margin: 0 0 6px; }
+.sub { margin: 8px 0 0; color: #e4dccf; max-width: 640px; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; max-width: 1120px; margin-left: auto; margin-right: auto; }
+nav a {
+  text-decoration: none;
+  border: 1px solid #3e615c;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+nav a:hover, nav a:focus { background: #24564f; }
+.banner {
+  background: #f3e2c4;
+  color: #6a4b12;
+  padding: 8px 28px;
+  font-size: 13px;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 22px 28px 48px; }
+.page h2 {
+  font-family: Palatino, "Iowan Old Style", Georgia, serif;
+  font-weight: 500;
+  font-size: 28px;
+  margin: 8px 0 4px;
+}
+.lede { color: var(--muted); margin-top: 0; max-width: 760px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+.kpi, .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.kpi span, .muted { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+.kpi strong {
+  display: block;
+  margin-top: 4px;
+  font-family: Palatino, Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.kpi em { font-style: normal; color: var(--muted); font-size: 12px; }
+.grid-2 { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 12px; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+th { color: var(--muted); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+td.num, th.num { text-align: right; }
+tr.hot td { background: var(--wash); }
+.scroll { overflow-x: auto; }
+footer.note { color: var(--muted); font-size: 12px; margin-top: 14px; }
+.page { display: none; }
+#overview { display: block; }
+body:has(#suppliers:target) .page,
+body:has(#discrepancies:target) .page,
+body:has(#expiry:target) .page,
+body:has(#overview:target) .page { display: none; }
+body:has(#overview:target) #overview,
+body:has(#suppliers:target) #suppliers,
+body:has(#discrepancies:target) #discrepancies,
+body:has(#expiry:target) #expiry { display: block; }
+svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+.swatch { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+details { margin-top: 8px; }
+summary { cursor: pointer; }
+@media (max-width: 860px) {
+  .kpis, .grid-2 { grid-template-columns: 1fr; }
+  header.top, .banner, main { padding-left: 16px; padding-right: 16px; }
+}
+@media print {
+  .page { display: block !important; break-after: page; }
+  nav, .banner { display: none; }
+  header.top { break-after: avoid; }
+  body { background: white; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div>
+      <div class="mark">HG</div>
+      <p class="eyebrow">Helix Gate Logistics · Riverside DC</p>
+      <h1>Inbound accuracy</h1>
+      <p class="sub">What non-conformance cost, where it started, and which suppliers and shifts to act on first. 30 Nov 2025 – 29 Nov 2026.</p>
+    </div>
+  </div>
+  <nav>
+    <a href="#overview">1 Overview</a>
+    <a href="#suppliers">2 Suppliers</a>
+    <a href="#discrepancies">3 Discrepancies</a>
+    <a href="#expiry">4 Expiry</a>
+  </nav>
+</header>
+<div class="banner">Simulated goods-in layer. Fictional distribution centre. These figures are the reconciled PostgreSQL results, rendered here because Power BI Desktop is not on this machine. This file is not a .pbix.</div>
+<main>
+<section class="page" id="overview">
+  <p class="eyebrow">Page 1 of 4</p>
+  <h2>Operations overview</h2>
+  <p class="lede">15,000 receipt lines, 40 suppliers, 6,000 SKUs. Receipt accuracy is the share of lines with no quantity gap and no discrepancy code. Annual leakage is the absolute quantity gap priced at unit cost.</p>
+  <div class="kpis">
+    <div class="kpi"><span>Receipt accuracy</span><strong>93.6%</strong><em>14,038 of 15,000 lines</em></div>
+    <div class="kpi"><span>Annual leakage</span><strong>£241,733.22</strong><em>2.1% of £11,527,925.87 ordered</em></div>
+    <div class="kpi"><span>Top 3 suppliers</span><strong>46.7%</strong><em>£112,986.76 of variance value</em></div>
+    <div class="kpi"><span>Inside 90 days</span><strong>10.0%</strong><em>£385,930.08 of on-hand value</em></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Last 13 weeks</h3>
+      <div class="legend"><span><i class="swatch" style="background:#8e3424"></i>Variance value</span><span><i class="swatch" style="background:#0f5c56"></i>Receipt accuracy</span></div>
+      <svg viewBox="0 0 760 280" role="img" aria-label="13-week variance value and receipt accuracy">
+<rect x="0" y="0" width="760" height="280" fill="#fbf8f3"/>
+<line x1="52" y1="238.0" x2="716" y2="238.0" stroke="#eee6da"/>
+<text x="44" y="242.0" text-anchor="end" font-size="10" fill="#5e574d">£0.0k</text>
+<line x1="52" y1="164.0" x2="716" y2="164.0" stroke="#eee6da"/>
+<text x="44" y="168.0" text-anchor="end" font-size="10" fill="#5e574d">£3.7k</text>
+<line x1="52" y1="90.0" x2="716" y2="90.0" stroke="#eee6da"/>
+<text x="44" y="94.0" text-anchor="end" font-size="10" fill="#5e574d">£7.5k</text>
+<line x1="52" y1="16.0" x2="716" y2="16.0" stroke="#eee6da"/>
+<text x="44" y="20.0" text-anchor="end" font-size="10" fill="#5e574d">£11.2k</text>
+<rect x="62.7" y="144.0" width="29.6" height="94.0" fill="#8e3424" opacity="0.88"><title>Week of 31 Aug 2026: variance £4,735.62, accuracy 93.38%</title></rect>
+<text x="77.5" y="264" text-anchor="middle" font-size="10" fill="#5e574d">31 Aug</text>
+<rect x="113.8" y="179.5" width="29.6" height="58.5" fill="#8e3424" opacity="0.88"><title>Week of 7 Sep 2026: variance £2,946.91, accuracy 92.96%</title></rect>
+<rect x="164.9" y="147.6" width="29.6" height="90.4" fill="#8e3424" opacity="0.88"><title>Week of 14 Sep 2026: variance £4,555.14, accuracy 91.78%</title></rect>
+<text x="179.7" y="264" text-anchor="middle" font-size="10" fill="#5e574d">14 Sep</text>
+<rect x="216.0" y="122.6" width="29.6" height="115.4" fill="#8e3424" opacity="0.88"><title>Week of 21 Sep 2026: variance £5,816.09, accuracy 91.22%</title></rect>
+<rect x="267.0" y="49.9" width="29.6" height="188.1" fill="#8e3424" opacity="0.88"><title>Week of 28 Sep 2026: variance £9,478.68, accuracy 91.88%</title></rect>
+<text x="281.8" y="264" text-anchor="middle" font-size="10" fill="#5e574d">28 Sep</text>
+<rect x="318.1" y="151.7" width="29.6" height="86.3" fill="#8e3424" opacity="0.88"><title>Week of 5 Oct 2026: variance £4,347.85, accuracy 93.56%</title></rect>
+<rect x="369.2" y="110.0" width="29.6" height="128.0" fill="#8e3424" opacity="0.88"><title>Week of 12 Oct 2026: variance £6,449.31, accuracy 94.95%</title></rect>
+<text x="384.0" y="264" text-anchor="middle" font-size="10" fill="#5e574d">12 Oct</text>
+<rect x="420.3" y="97.7" width="29.6" height="140.3" fill="#8e3424" opacity="0.88"><title>Week of 19 Oct 2026: variance £7,066.92, accuracy 92.40%</title></rect>
+<rect x="471.3" y="93.4" width="29.6" height="144.6" fill="#8e3424" opacity="0.88"><title>Week of 26 Oct 2026: variance £7,284.51, accuracy 91.43%</title></rect>
+<text x="486.2" y="264" text-anchor="middle" font-size="10" fill="#5e574d">26 Oct</text>
+<rect x="522.4" y="123.7" width="29.6" height="114.3" fill="#8e3424" opacity="0.88"><title>Week of 2 Nov 2026: variance £5,758.75, accuracy 92.20%</title></rect>
+<rect x="573.5" y="119.2" width="29.6" height="118.8" fill="#8e3424" opacity="0.88"><title>Week of 9 Nov 2026: variance £5,985.65, accuracy 92.22%</title></rect>
+<text x="588.3" y="264" text-anchor="middle" font-size="10" fill="#5e574d">9 Nov</text>
+<rect x="624.6" y="66.2" width="29.6" height="171.8" fill="#8e3424" opacity="0.88"><title>Week of 16 Nov 2026: variance £8,654.50, accuracy 92.22%</title></rect>
+<rect x="675.6" y="146.0" width="29.6" height="92.0" fill="#8e3424" opacity="0.88"><title>Week of 23 Nov 2026: variance £4,633.49, accuracy 93.21%</title></rect>
+<text x="690.5" y="264" text-anchor="middle" font-size="10" fill="#5e574d">23 Nov</text>
+<polyline fill="none" stroke="#0f5c56" stroke-width="2.2" points="77.5,122.6 128.6,136.9 179.7,177.2 230.8,196.3 281.8,173.8 332.9,116.4 384.0,68.9 435.1,156.0 486.2,189.2 537.2,162.9 588.3,162.2 639.4,162.2 690.5,128.4"/>
+<circle cx="77.5" cy="122.6" r="3" fill="#0f5c56"/>
+<circle cx="128.6" cy="136.9" r="3" fill="#0f5c56"/>
+<circle cx="179.7" cy="177.2" r="3" fill="#0f5c56"/>
+<circle cx="230.8" cy="196.3" r="3" fill="#0f5c56"/>
+<circle cx="281.8" cy="173.8" r="3" fill="#0f5c56"/>
+<circle cx="332.9" cy="116.4" r="3" fill="#0f5c56"/>
+<circle cx="384.0" cy="68.9" r="3" fill="#0f5c56"/>
+<circle cx="435.1" cy="156.0" r="3" fill="#0f5c56"/>
+<circle cx="486.2" cy="189.2" r="3" fill="#0f5c56"/>
+<circle cx="537.2" cy="162.9" r="3" fill="#0f5c56"/>
+<circle cx="588.3" cy="162.2" r="3" fill="#0f5c56"/>
+<circle cx="639.4" cy="162.2" r="3" fill="#0f5c56"/>
+<circle cx="690.5" cy="128.4" r="3" fill="#0f5c56"/>
+<text x="716" y="14" text-anchor="end" font-size="10" fill="#0f5c56">Accuracy, scale 90–96.5%</text>
+</svg>
+    </div>
+    <div class="card">
+      <h3>Shift</h3>
+      <table><thead><tr><th class="text">Shift</th><th class="num">Lines</th><th class="num">Share of lines</th><th class="num">Accuracy</th><th class="num">Variance value</th><th class="num">Share of value</th></tr></thead><tbody><tr><td class="text">Early</td><td class="num">7,557</td><td class="num">50.4%</td><td class="num">96.44%</td><td class="num">£80,338.49</td><td class="num">33.2%</td></tr><tr><td class="text">Late</td><td class="num">5,003</td><td class="num">33.4%</td><td class="num">94.24%</td><td class="num">£73,513.83</td><td class="num">30.4%</td></tr><tr><td class="text">Night</td><td class="num">2,440</td><td class="num">16.3%</td><td class="num">83.40%</td><td class="num">£87,880.90</td><td class="num">36.4%</td></tr></tbody></table>
+      <p class="lede">Night is 16.3% of lines and 36.4% of variance value. 350 due lines never arrived, worth £194,791.49. 120 lines were still open on the as-of date.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <table><thead><tr><th class="text">Week of</th><th class="num">Lines</th><th class="num">Accuracy</th><th class="num">Variance value</th><th class="num">Rolling 4-week rate</th><th class="num">Week on week</th></tr></thead><tbody><tr><td class="text">31 Aug 2026</td><td class="num">272</td><td class="num">93.38%</td><td class="num">£4,735.62</td><td class="num">2.02%</td><td class="num">£1,054.52</td></tr><tr><td class="text">7 Sep 2026</td><td class="num">284</td><td class="num">92.96%</td><td class="num">£2,946.91</td><td class="num">1.93%</td><td class="num">-£1,788.71</td></tr><tr><td class="text">14 Sep 2026</td><td class="num">304</td><td class="num">91.78%</td><td class="num">£4,555.14</td><td class="num">1.81%</td><td class="num">£1,608.23</td></tr><tr><td class="text">21 Sep 2026</td><td class="num">296</td><td class="num">91.22%</td><td class="num">£5,816.09</td><td class="num">2.01%</td><td class="num">£1,260.95</td></tr><tr><td class="text">28 Sep 2026</td><td class="num">320</td><td class="num">91.88%</td><td class="num">£9,478.68</td><td class="num">2.46%</td><td class="num">£3,662.59</td></tr><tr><td class="text">5 Oct 2026</td><td class="num">295</td><td class="num">93.56%</td><td class="num">£4,347.85</td><td class="num">2.56%</td><td class="num">-£5,130.83</td></tr><tr><td class="text">12 Oct 2026</td><td class="num">317</td><td class="num">94.95%</td><td class="num">£6,449.31</td><td class="num">2.79%</td><td class="num">£2,101.46</td></tr><tr><td class="text">19 Oct 2026</td><td class="num">342</td><td class="num">92.40%</td><td class="num">£7,066.92</td><td class="num">2.85%</td><td class="num">£617.61</td></tr><tr><td class="text">26 Oct 2026</td><td class="num">315</td><td class="num">91.43%</td><td class="num">£7,284.51</td><td class="num">2.62%</td><td class="num">£217.59</td></tr><tr><td class="text">2 Nov 2026</td><td class="num">295</td><td class="num">92.20%</td><td class="num">£5,758.75</td><td class="num">2.78%</td><td class="num">-£1,525.76</td></tr><tr><td class="text">9 Nov 2026</td><td class="num">347</td><td class="num">92.22%</td><td class="num">£5,985.65</td><td class="num">2.65%</td><td class="num">£226.90</td></tr><tr><td class="text">16 Nov 2026</td><td class="num">347</td><td class="num">92.22%</td><td class="num">£8,654.50</td><td class="num">2.79%</td><td class="num">£2,668.85</td></tr><tr><td class="text">23 Nov 2026</td><td class="num">383</td><td class="num">93.21%</td><td class="num">£4,633.49</td><td class="num">2.41%</td><td class="num">-£4,021.01</td></tr></tbody></table>
+  </div>
+  <footer class="note">Rolling column is the four-week variance rate: variance value over the week and the three before it, divided by ordered value over the same weeks. Week-on-week is the change in that week’s variance value.</footer>
+</section>
+<section class="page" id="suppliers">
+  <p class="eyebrow">Page 2 of 4</p>
+  <h2>Supplier scorecard</h2>
+  <p class="lede">The league table is ranked by receipt volume, matching the SQL <code>RANK</code>. Rust marks value-rank 1 to 3: the suppliers that hold the variance value. Bubble size is variance value.</p>
+  <div class="card"><svg viewBox="0 0 760 340" role="img" aria-label="Supplier volume against receipt accuracy">
+<rect width="760" height="340" fill="#fbf8f3"/>
+<line x1="52" y1="252.7" x2="740" y2="252.7" stroke="#eee6da"/>
+<text x="46" y="255.7" text-anchor="end" font-size="10" fill="#5e574d">70%</text>
+<line x1="52" y1="173.8" x2="740" y2="173.8" stroke="#eee6da"/>
+<text x="46" y="176.8" text-anchor="end" font-size="10" fill="#5e574d">80%</text>
+<line x1="52" y1="94.9" x2="740" y2="94.9" stroke="#eee6da"/>
+<text x="46" y="97.9" text-anchor="end" font-size="10" fill="#5e574d">90%</text>
+<line x1="52" y1="55.4" x2="740" y2="55.4" stroke="#eee6da"/>
+<text x="46" y="58.4" text-anchor="end" font-size="10" fill="#5e574d">95%</text>
+<circle cx="740.0" cy="114.4" r="19.0" fill="#8e3424" opacity="0.8"><title>Sable Peak Biologics: 1636 lines, accuracy 87.53%, £54,033.62</title></circle>
+<text x="717.0" y="108.4" text-anchor="end" font-size="11" fill="#1d1915">Sable Peak Biologics</text>
+<circle cx="393.9" cy="31.5" r="8.4" fill="#0f5c56" opacity="0.8"><title>Northwind Generics: 813 lines, accuracy 98.03%, £3,258.00</title></circle>
+<text x="406.3" y="25.5" font-size="11" fill="#1d1915">Northwind Generics</text>
+<circle cx="362.4" cy="166.8" r="17.3" fill="#8e3424" opacity="0.8"><title>Calder Labs: 738 lines, accuracy 80.89%, £41,774.83</title></circle>
+<text x="383.7" y="160.8" font-size="11" fill="#1d1915">Calder Labs</text>
+<circle cx="359.0" cy="31.1" r="9.0" fill="#0f5c56" opacity="0.8"><title>Greystone Hospital Supply: 730 lines, accuracy 98.08%, £4,495.77</title></circle>
+<circle cx="348.5" cy="47.3" r="9.9" fill="#0f5c56" opacity="0.8"><title>Lumen Vial Systems: 705 lines, accuracy 96.03%, £6,707.45</title></circle>
+<circle cx="343.0" cy="43.4" r="9.4" fill="#0f5c56" opacity="0.8"><title>Beacon Hill Medical: 692 lines, accuracy 96.53%, £5,340.43</title></circle>
+<circle cx="329.6" cy="33.9" r="8.7" fill="#0f5c56" opacity="0.8"><title>Fenn &amp; Birch Healthcare: 660 lines, accuracy 97.73%, £3,688.45</title></circle>
+<circle cx="322.4" cy="114.1" r="12.9" fill="#8e3424" opacity="0.8"><title>Harrowfield Pharma: 643 lines, accuracy 87.56%, £17,178.31</title></circle>
+<text x="339.3" y="108.1" font-size="11" fill="#1d1915">Harrowfield Pharma</text>
+<circle cx="319.0" cy="105.5" r="12.5" fill="#0f5c56" opacity="0.8"><title>Otterwell Contract Manufacturing: 635 lines, accuracy 88.66%, £15,333.14</title></circle>
+<circle cx="317.4" cy="37.2" r="8.7" fill="#0f5c56" opacity="0.8"><title>Kite &amp; Lantern Wholesale: 631 lines, accuracy 97.31%, £3,812.93</title></circle>
+<circle cx="315.3" cy="41.2" r="8.9" fill="#0f5c56" opacity="0.8"><title>Marlowe Steriles: 626 lines, accuracy 96.81%, £4,264.31</title></circle>
+<circle cx="314.8" cy="40.0" r="8.5" fill="#0f5c56" opacity="0.8"><title>Yarrow Medical: 625 lines, accuracy 96.96%, £3,440.93</title></circle>
+<circle cx="314.4" cy="45.1" r="10.5" fill="#0f5c56" opacity="0.8"><title>Hart &amp; Woolley: 624 lines, accuracy 96.31%, £8,200.80</title></circle>
+<circle cx="308.5" cy="49.6" r="10.6" fill="#0f5c56" opacity="0.8"><title>Lowmere Cold Chain: 610 lines, accuracy 95.74%, £8,676.65</title></circle>
+<circle cx="304.3" cy="29.2" r="7.6" fill="#0f5c56" opacity="0.8"><title>Elmsworth Generics: 600 lines, accuracy 98.33%, £1,873.98</title></circle>
+<circle cx="283.7" cy="116.2" r="12.5" fill="#0f5c56" opacity="0.8"><title>Quayline Distribution: 551 lines, accuracy 87.30%, £15,396.72</title></circle>
+<circle cx="181.5" cy="33.9" r="6.5" fill="#0f5c56" opacity="0.8"><title>Newlyn Cold Store: 308 lines, accuracy 97.73%, £652.72</title></circle>
+<circle cx="179.4" cy="49.8" r="7.6" fill="#0f5c56" opacity="0.8"><title>Moorland Injectables: 303 lines, accuracy 95.71%, £1,913.38</title></circle>
+<circle cx="166.4" cy="47.9" r="7.9" fill="#0f5c56" opacity="0.8"><title>Coppergate Formulations: 272 lines, accuracy 95.96%, £2,289.92</title></circle>
+<circle cx="162.2" cy="31.1" r="7.3" fill="#0f5c56" opacity="0.8"><title>Blackthorn Generics: 262 lines, accuracy 98.09%, £1,493.86</title></circle>
+<circle cx="149.1" cy="43.3" r="7.2" fill="#0f5c56" opacity="0.8"><title>Severnside Logistics: 231 lines, accuracy 96.54%, £1,303.41</title></circle>
+<circle cx="143.7" cy="59.4" r="9.1" fill="#0f5c56" opacity="0.8"><title>Kindling API Supply: 218 lines, accuracy 94.50%, £4,569.94</title></circle>
+<circle cx="143.3" cy="45.1" r="7.5" fill="#0f5c56" opacity="0.8"><title>Ashbourne Parallel Trade: 217 lines, accuracy 96.31%, £1,731.08</title></circle>
+<circle cx="133.2" cy="52.8" r="7.5" fill="#0f5c56" opacity="0.8"><title>Tideswell Nutrition: 193 lines, accuracy 95.34%, £1,693.72</title></circle>
+<circle cx="121.4" cy="73.4" r="8.8" fill="#0f5c56" opacity="0.8"><title>Pembroke Specials: 165 lines, accuracy 92.73%, £3,986.56</title></circle>
+<circle cx="117.6" cy="56.5" r="6.7" fill="#0f5c56" opacity="0.8"><title>Redwillow Packaging: 156 lines, accuracy 94.87%, £814.75</title></circle>
+<circle cx="110.0" cy="56.0" r="7.5" fill="#0f5c56" opacity="0.8"><title>Orchid Glass: 138 lines, accuracy 94.93%, £1,724.82</title></circle>
+<circle cx="106.7" cy="28.1" r="5.5" fill="#0f5c56" opacity="0.8"><title>Plover Bay Pharma: 130 lines, accuracy 98.46%, £59.95</title></circle>
+<circle cx="102.5" cy="55.4" r="7.2" fill="#0f5c56" opacity="0.8"><title>Amberford Nutrition: 120 lines, accuracy 95.00%, £1,343.22</title></circle>
+<circle cx="96.2" cy="38.6" r="6.3" fill="#0f5c56" opacity="0.8"><title>Rooksbridge Healthcare: 105 lines, accuracy 97.14%, £454.31</title></circle>
+<circle cx="93.6" cy="39.9" r="6.2" fill="#0f5c56" opacity="0.8"><title>Wrenfield Dermatology: 99 lines, accuracy 96.97%, £426.30</title></circle>
+<circle cx="90.3" cy="24.7" r="5.0" fill="#0f5c56" opacity="0.8"><title>Dunwich Remedies: 91 lines, accuracy 98.90%, £0.00</title></circle>
+<circle cx="84.8" cy="46.4" r="6.6" fill="#0f5c56" opacity="0.8"><title>Thistle &amp; Thorn: 78 lines, accuracy 96.15%, £676.83</title></circle>
+<circle cx="82.3" cy="169.4" r="9.4" fill="#0f5c56" opacity="0.8"><title>Ivybridge Medical: 72 lines, accuracy 80.56%, £5,259.83</title></circle>
+<circle cx="81.0" cy="153.2" r="8.1" fill="#0f5c56" opacity="0.8"><title>Goldfinch Laboratories: 69 lines, accuracy 82.61%, £2,691.24</title></circle>
+<circle cx="75.6" cy="44.2" r="5.7" fill="#0f5c56" opacity="0.8"><title>Fairisle Dispensing: 56 lines, accuracy 96.43%, £126.90</title></circle>
+<circle cx="75.1" cy="44.7" r="5.8" fill="#0f5c56" opacity="0.8"><title>Saltmarsh APIs: 55 lines, accuracy 96.36%, £193.02</title></circle>
+<circle cx="73.4" cy="263.5" r="9.7" fill="#0f5c56" opacity="0.8"><title>Brindle &amp; Co. Wholesale: 51 lines, accuracy 68.63%, £6,207.60</title></circle>
+<text x="87.2" y="257.5" font-size="11" fill="#1d1915">Brindle &amp; Co. Wholesale</text>
+<circle cx="73.0" cy="236.9" r="8.8" fill="#0f5c56" opacity="0.8"><title>Coracle Pharma: 50 lines, accuracy 72.00%, £4,015.39</title></circle>
+<circle cx="69.7" cy="109.9" r="6.5" fill="#0f5c56" opacity="0.8"><title>Westmere Surgical Supply: 42 lines, accuracy 88.10%, £628.15</title></circle>
+<text x="380" y="332" text-anchor="middle" font-size="11" fill="#5e574d">Receipt lines</text>
+</svg></div>
+  <div class="card scroll" style="margin-top:12px">
+    <table><thead><tr><th class="num">Volume rank</th><th class="num">Value rank</th><th class="text">Supplier</th><th class="text">Type</th><th class="num">Lines</th><th class="num">Accuracy</th><th class="num">Value at risk</th><th class="num">Rate</th><th class="num">Undelivered</th></tr></thead><tbody><tr class="hot"><td class="num">1</td><td class="num">1</td><td class="text">Sable Peak Biologics</td><td class="text">Biologics</td><td class="num">1,636</td><td class="num">87.53%</td><td class="num">£54,033.62</td><td class="num">4.23%</td><td class="num">£25,993.89</td></tr><tr><td class="num">2</td><td class="num">20</td><td class="text">Northwind Generics</td><td class="text">Generic manufacturer</td><td class="num">813</td><td class="num">98.03%</td><td class="num">£3,258.00</td><td class="num">0.50%</td><td class="num">£4,719.46</td></tr><tr class="hot"><td class="num">3</td><td class="num">2</td><td class="text">Calder Labs</td><td class="text">Contract manufacturer</td><td class="num">738</td><td class="num">80.89%</td><td class="num">£41,774.83</td><td class="num">7.22%</td><td class="num">£15,418.06</td></tr><tr><td class="num">4</td><td class="num">13</td><td class="text">Greystone Hospital Supply</td><td class="text">Hospital supply</td><td class="num">730</td><td class="num">98.08%</td><td class="num">£4,495.77</td><td class="num">0.79%</td><td class="num">£4,630.94</td></tr><tr><td class="num">5</td><td class="num">8</td><td class="text">Lumen Vial Systems</td><td class="text">Sterile manufacturer</td><td class="num">705</td><td class="num">96.03%</td><td class="num">£6,707.45</td><td class="num">1.16%</td><td class="num">£6,889.08</td></tr><tr><td class="num">6</td><td class="num">10</td><td class="text">Beacon Hill Medical</td><td class="text">Wholesaler</td><td class="num">692</td><td class="num">96.53%</td><td class="num">£5,340.43</td><td class="num">0.97%</td><td class="num">£5,338.12</td></tr><tr><td class="num">7</td><td class="num">18</td><td class="text">Fenn &amp; Birch Healthcare</td><td class="text">Wholesaler</td><td class="num">660</td><td class="num">97.73%</td><td class="num">£3,688.45</td><td class="num">0.76%</td><td class="num">£5,041.09</td></tr><tr class="hot"><td class="num">8</td><td class="num">3</td><td class="text">Harrowfield Pharma</td><td class="text">Generic manufacturer</td><td class="num">643</td><td class="num">87.56%</td><td class="num">£17,178.31</td><td class="num">3.55%</td><td class="num">£19,103.04</td></tr><tr><td class="num">9</td><td class="num">5</td><td class="text">Otterwell Contract Manufacturing</td><td class="text">Contract manufacturer</td><td class="num">635</td><td class="num">88.66%</td><td class="num">£15,333.14</td><td class="num">3.23%</td><td class="num">£15,023.93</td></tr><tr><td class="num">10</td><td class="num">17</td><td class="text">Kite &amp; Lantern Wholesale</td><td class="text">Wholesaler</td><td class="num">631</td><td class="num">97.31%</td><td class="num">£3,812.93</td><td class="num">0.78%</td><td class="num">£3,604.63</td></tr><tr><td class="num">11</td><td class="num">14</td><td class="text">Marlowe Steriles</td><td class="text">Sterile manufacturer</td><td class="num">626</td><td class="num">96.81%</td><td class="num">£4,264.31</td><td class="num">0.97%</td><td class="num">£4,811.65</td></tr><tr><td class="num">12</td><td class="num">19</td><td class="text">Yarrow Medical</td><td class="text">Generic manufacturer</td><td class="num">625</td><td class="num">96.96%</td><td class="num">£3,440.93</td><td class="num">0.74%</td><td class="num">£4,421.40</td></tr><tr><td class="num">13</td><td class="num">7</td><td class="text">Hart &amp; Woolley</td><td class="text">Wholesaler</td><td class="num">624</td><td class="num">96.31%</td><td class="num">£8,200.80</td><td class="num">1.74%</td><td class="num">£5,970.41</td></tr><tr><td class="num">14</td><td class="num">6</td><td class="text">Lowmere Cold Chain</td><td class="text">Cold-chain logistics</td><td class="num">610</td><td class="num">95.74%</td><td class="num">£8,676.65</td><td class="num">1.82%</td><td class="num">£6,462.90</td></tr><tr><td class="num">15</td><td class="num">24</td><td class="text">Elmsworth Generics</td><td class="text">Generic manufacturer</td><td class="num">600</td><td class="num">98.33%</td><td class="num">£1,873.98</td><td class="num">0.43%</td><td class="num">£2,807.91</td></tr><tr><td class="num">16</td><td class="num">4</td><td class="text">Quayline Distribution</td><td class="text">Wholesaler</td><td class="num">551</td><td class="num">87.30%</td><td class="num">£15,396.72</td><td class="num">3.65%</td><td class="num">£19,416.86</td></tr><tr><td class="num">17</td><td class="num">33</td><td class="text">Newlyn Cold Store</td><td class="text">Cold-chain logistics</td><td class="num">308</td><td class="num">97.73%</td><td class="num">£652.72</td><td class="num">0.28%</td><td class="num">£3,365.63</td></tr><tr><td class="num">18</td><td class="num">23</td><td class="text">Moorland Injectables</td><td class="text">Sterile manufacturer</td><td class="num">303</td><td class="num">95.71%</td><td class="num">£1,913.38</td><td class="num">0.84%</td><td class="num">£2,595.34</td></tr><tr><td class="num">19</td><td class="num">22</td><td class="text">Coppergate Formulations</td><td class="text">Generic manufacturer</td><td class="num">272</td><td class="num">95.96%</td><td class="num">£2,289.92</td><td class="num">1.09%</td><td class="num">£2,094.83</td></tr><tr><td class="num">20</td><td class="num">28</td><td class="text">Blackthorn Generics</td><td class="text">Generic manufacturer</td><td class="num">262</td><td class="num">98.09%</td><td class="num">£1,493.86</td><td class="num">0.69%</td><td class="num">£2,806.46</td></tr><tr><td class="num">21</td><td class="num">30</td><td class="text">Severnside Logistics</td><td class="text">Wholesaler</td><td class="num">231</td><td class="num">96.54%</td><td class="num">£1,303.41</td><td class="num">0.71%</td><td class="num">£1,982.01</td></tr><tr><td class="num">22</td><td class="num">12</td><td class="text">Kindling API Supply</td><td class="text">API supplier</td><td class="num">218</td><td class="num">94.50%</td><td class="num">£4,569.94</td><td class="num">2.66%</td><td class="num">£3,257.52</td></tr><tr><td class="num">23</td><td class="num">25</td><td class="text">Ashbourne Parallel Trade</td><td class="text">Parallel trade</td><td class="num">217</td><td class="num">96.31%</td><td class="num">£1,731.08</td><td class="num">1.06%</td><td class="num">£4,089.26</td></tr><tr><td class="num">24</td><td class="num">27</td><td class="text">Tideswell Nutrition</td><td class="text">Nutrition</td><td class="num">193</td><td class="num">95.34%</td><td class="num">£1,693.72</td><td class="num">1.14%</td><td class="num">£1,434.41</td></tr><tr><td class="num">25</td><td class="num">16</td><td class="text">Pembroke Specials</td><td class="text">Specials manufacturer</td><td class="num">165</td><td class="num">92.73%</td><td class="num">£3,986.56</td><td class="num">3.16%</td><td class="num">£2,940.29</td></tr><tr><td class="num">26</td><td class="num">31</td><td class="text">Redwillow Packaging</td><td class="text">Packaging</td><td class="num">156</td><td class="num">94.87%</td><td class="num">£814.75</td><td class="num">0.68%</td><td class="num">£1,564.26</td></tr><tr><td class="num">27</td><td class="num">26</td><td class="text">Orchid Glass</td><td class="text">Primary packaging</td><td class="num">138</td><td class="num">94.93%</td><td class="num">£1,724.82</td><td class="num">1.62%</td><td class="num">£1,322.84</td></tr><tr><td class="num">28</td><td class="num">39</td><td class="text">Plover Bay Pharma</td><td class="text">Wholesaler</td><td class="num">130</td><td class="num">98.46%</td><td class="num">£59.95</td><td class="num">0.06%</td><td class="num">£1,205.56</td></tr><tr><td class="num">29</td><td class="num">29</td><td class="text">Amberford Nutrition</td><td class="text">Nutrition</td><td class="num">120</td><td class="num">95.00%</td><td class="num">£1,343.22</td><td class="num">1.27%</td><td class="num">£493.58</td></tr><tr><td class="num">30</td><td class="num">35</td><td class="text">Rooksbridge Healthcare</td><td class="text">Wholesaler</td><td class="num">105</td><td class="num">97.14%</td><td class="num">£454.31</td><td class="num">0.63%</td><td class="num">£1,516.36</td></tr><tr><td class="num">31</td><td class="num">36</td><td class="text">Wrenfield Dermatology</td><td class="text">Dermatology</td><td class="num">99</td><td class="num">96.97%</td><td class="num">£426.30</td><td class="num">0.56%</td><td class="num">£385.32</td></tr><tr><td class="num">32</td><td class="num">40</td><td class="text">Dunwich Remedies</td><td class="text">Generic manufacturer</td><td class="num">91</td><td class="num">98.90%</td><td class="num">£0.00</td><td class="num">0.00%</td><td class="num">£470.82</td></tr><tr><td class="num">33</td><td class="num">32</td><td class="text">Thistle &amp; Thorn</td><td class="text">Herbal</td><td class="num">78</td><td class="num">96.15%</td><td class="num">£676.83</td><td class="num">1.13%</td><td class="num">£314.08</td></tr><tr><td class="num">34</td><td class="num">11</td><td class="text">Ivybridge Medical</td><td class="text">Wholesaler</td><td class="num">72</td><td class="num">80.56%</td><td class="num">£5,259.83</td><td class="num">11.10%</td><td class="num">£2,667.33</td></tr><tr><td class="num">35</td><td class="num">21</td><td class="text">Goldfinch Laboratories</td><td class="text">Contract manufacturer</td><td class="num">69</td><td class="num">82.61%</td><td class="num">£2,691.24</td><td class="num">5.07%</td><td class="num">£3,395.20</td></tr><tr><td class="num">36</td><td class="num">38</td><td class="text">Fairisle Dispensing</td><td class="text">Specials manufacturer</td><td class="num">56</td><td class="num">96.43%</td><td class="num">£126.90</td><td class="num">0.27%</td><td class="num">£452.10</td></tr><tr><td class="num">37</td><td class="num">37</td><td class="text">Saltmarsh APIs</td><td class="text">API supplier</td><td class="num">55</td><td class="num">96.36%</td><td class="num">£193.02</td><td class="num">0.45%</td><td class="num">£764.19</td></tr><tr><td class="num">38</td><td class="num">9</td><td class="text">Brindle &amp; Co. Wholesale</td><td class="text">Wholesaler</td><td class="num">51</td><td class="num">68.63%</td><td class="num">£6,207.60</td><td class="num">16.34%</td><td class="num">£2,741.10</td></tr><tr><td class="num">39</td><td class="num">15</td><td class="text">Coracle Pharma</td><td class="text">Generic manufacturer</td><td class="num">50</td><td class="num">72.00%</td><td class="num">£4,015.39</td><td class="num">13.20%</td><td class="num">£1,994.25</td></tr><tr><td class="num">40</td><td class="num">34</td><td class="text">Westmere Surgical Supply</td><td class="text">Hospital supply</td><td class="num">42</td><td class="num">88.10%</td><td class="num">£628.15</td><td class="num">2.55%</td><td class="num">£1,285.38</td></tr></tbody></table>
+  </div>
+  <footer class="note">Value at risk is the supplier’s variance value. “Undelivered” is the ordered value of due lines with no receipt. Accuracy uses receipt lines only.</footer>
+</section>
+<section class="page" id="discrepancies">
+  <p class="eyebrow">Page 3 of 4</p>
+  <h2>Discrepancy Pareto</h2>
+  <p class="lede">962 lines carried a discrepancy code. The bars are variance value. The line is the cumulative share. Open a reason to see the largest receipt lines behind it.</p>
+  <div class="card">
+    <div class="legend"><span><i class="swatch" style="background:#8e3424"></i>Variance value</span><span><i class="swatch" style="background:#0f5c56"></i>Cumulative share</span></div>
+    <svg viewBox="0 0 760 280" role="img" aria-label="Pareto of variance value by discrepancy reason">
+<rect width="760" height="280" fill="#fbf8f3"/>
+<rect x="85.1" y="44.2" width="74.1" height="187.8" fill="#8e3424"><title>wrong item: £94,996.81</title></rect>
+<text x="122.2" y="262" text-anchor="middle" font-size="11" fill="#1d1915">wrong item</text>
+<rect x="217.5" y="96.5" width="74.1" height="135.5" fill="#8e3424"><title>shortage: £68,555.63</title></rect>
+<text x="254.6" y="262" text-anchor="middle" font-size="11" fill="#1d1915">shortage</text>
+<rect x="349.9" y="140.4" width="74.1" height="91.6" fill="#8e3424"><title>damage: £46,308.37</title></rect>
+<text x="387.0" y="262" text-anchor="middle" font-size="11" fill="#1d1915">damage</text>
+<rect x="482.3" y="185.5" width="74.1" height="46.5" fill="#8e3424"><title>overage: £23,536.51</title></rect>
+<text x="519.4" y="262" text-anchor="middle" font-size="11" fill="#1d1915">overage</text>
+<rect x="614.7" y="215.5" width="74.1" height="16.5" fill="#8e3424"><title>paperwork error: £8,335.90</title></rect>
+<text x="651.8" y="262" text-anchor="middle" font-size="11" fill="#1d1915">paperwork error</text>
+<polyline fill="none" stroke="#0f5c56" stroke-width="2.2" points="122.2,147.1 254.6,85.9 387.0,44.5 519.4,23.5 651.8,16.0"/>
+<circle cx="122.2" cy="147.1" r="3.5" fill="#0f5c56"/>
+<circle cx="254.6" cy="85.9" r="3.5" fill="#0f5c56"/>
+<circle cx="387.0" cy="44.5" r="3.5" fill="#0f5c56"/>
+<circle cx="519.4" cy="23.5" r="3.5" fill="#0f5c56"/>
+<circle cx="651.8" cy="16.0" r="3.5" fill="#0f5c56"/>
+<text x="70" y="28" font-size="10" fill="#0f5c56">Cumulative share of variance value</text>
+</svg>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <table><thead><tr><th class="text">Reason</th><th class="num">Lines</th><th class="num">Share of lines</th><th class="num">Variance value</th><th class="num">Share of value</th><th class="num">Cumulative value</th></tr></thead><tbody><tr><td class="text">wrong item</td><td class="num">126</td><td class="num">13.1%</td><td class="num">£94,996.81</td><td class="num">39.3%</td><td class="num">39.3%</td></tr><tr><td class="text">shortage</td><td class="num">338</td><td class="num">35.1%</td><td class="num">£68,555.63</td><td class="num">28.4%</td><td class="num">67.7%</td></tr><tr><td class="text">damage</td><td class="num">225</td><td class="num">23.4%</td><td class="num">£46,308.37</td><td class="num">19.2%</td><td class="num">86.8%</td></tr><tr><td class="text">overage</td><td class="num">112</td><td class="num">11.6%</td><td class="num">£23,536.51</td><td class="num">9.7%</td><td class="num">96.6%</td></tr><tr><td class="text">paperwork error</td><td class="num">161</td><td class="num">16.7%</td><td class="num">£8,335.90</td><td class="num">3.5%</td><td class="num">100.0%</td></tr></tbody></table>
+  </div>
+  <div class="card scroll" style="margin-top:12px">
+    <h3>Largest receipt lines</h3>
+    <table><thead><tr><th class="text">Date</th><th class="text">Shift</th><th class="text">Supplier</th><th class="text">SKU</th><th class="text">Reason</th><th class="num">Ordered</th><th class="num">Received</th><th class="num">Variance value</th></tr></thead><tbody><tr><td class="text">25 Oct 2026</td><td class="text">Night</td><td class="text">Lowmere Cold Chain</td><td class="text">Botaterol 5 mg inhaler</td><td class="text">wrong item</td><td class="num">695</td><td class="num">0</td><td class="num">£2,015.50</td></tr><tr><td class="text">14 Oct 2026</td><td class="text">Early</td><td class="text">Calder Labs</td><td class="text">Difaolol 100 mg eye drops</td><td class="text">wrong item</td><td class="num">352</td><td class="num">0</td><td class="num">£1,943.04</td></tr><tr><td class="text">26 Feb 2026</td><td class="text">Night</td><td class="text">Sable Peak Biologics</td><td class="text">Cadaformin 20 mg vials</td><td class="text">wrong item</td><td class="num">66</td><td class="num">0</td><td class="num">£1,935.12</td></tr><tr><td class="text">1 Oct 2026</td><td class="text">Late</td><td class="text">Calder Labs</td><td class="text">Begapril 25 mg tablets</td><td class="text">wrong item</td><td class="num">573</td><td class="num">0</td><td class="num">£1,879.44</td></tr><tr><td class="text">19 Apr 2026</td><td class="text">Late</td><td class="text">Kindling API Supply</td><td class="text">Bipacillin 20 mg vials</td><td class="text">wrong item</td><td class="num">609</td><td class="num">0</td><td class="num">£1,808.73</td></tr><tr><td class="text">23 May 2026</td><td class="text">Late</td><td class="text">Sable Peak Biologics</td><td class="text">Buraformin 5 mg pre-filled syringe</td><td class="text">wrong item</td><td class="num">27</td><td class="num">0</td><td class="num">£1,737.99</td></tr><tr><td class="text">19 Jan 2026</td><td class="text">Early</td><td class="text">Sable Peak Biologics</td><td class="text">Cutamab 100 mg pre-filled syringe</td><td class="text">wrong item</td><td class="num">98</td><td class="num">0</td><td class="num">£1,708.14</td></tr><tr><td class="text">2 Mar 2026</td><td class="text">Late</td><td class="text">Calder Labs</td><td class="text">Doraolol 250 mg eye drops</td><td class="text">wrong item</td><td class="num">245</td><td class="num">0</td><td class="num">£1,690.50</td></tr><tr><td class="text">31 Jul 2026</td><td class="text">Late</td><td class="text">Calder Labs</td><td class="text">Colasone 100 mg cream</td><td class="text">wrong item</td><td class="num">469</td><td class="num">0</td><td class="num">£1,627.43</td></tr><tr><td class="text">8 Jun 2026</td><td class="text">Early</td><td class="text">Sable Peak Biologics</td><td class="text">Dapamab 150 mg vials</td><td class="text">wrong item</td><td class="num">34</td><td class="num">0</td><td class="num">£1,616.70</td></tr><tr><td class="text">1 May 2026</td><td class="text">Late</td><td class="text">Sable Peak Biologics</td><td class="text">Calaformin 10 mg vials</td><td class="text">wrong item</td><td class="num">37</td><td class="num">0</td><td class="num">£1,571.39</td></tr><tr><td class="text">24 Mar 2026</td><td class="text">Late</td><td class="text">Quayline Distribution</td><td class="text">Detaolol 10 mg eye drops</td><td class="text">wrong item</td><td class="num">436</td><td class="num">0</td><td class="num">£1,504.20</td></tr><tr><td class="text">21 Nov 2026</td><td class="text">Late</td><td class="text">Sable Peak Biologics</td><td class="text">Buraformin 5 mg pre-filled syringe</td><td class="text">wrong item</td><td class="num">22</td><td class="num">0</td><td class="num">£1,387.76</td></tr><tr><td class="text">4 Mar 2026</td><td class="text">Late</td><td class="text">Lowmere Cold Chain</td><td class="text">Cukamab 50 mg vials</td><td class="text">wrong item</td><td class="num">38</td><td class="num">0</td><td class="num">£1,365.72</td></tr><tr><td class="text">21 Nov 2026</td><td class="text">Late</td><td class="text">Harrowfield Pharma</td><td class="text">Bulaformin 75 mg tablets</td><td class="text">wrong item</td><td class="num">389</td><td class="num">0</td><td class="num">£1,349.83</td></tr></tbody></table>
+    <details><summary>Wrong Item — largest lines</summary><table><thead><tr><th>Date</th><th>Shift</th><th>Supplier</th><th>SKU</th><th class='num'>Ordered</th><th class='num'>Received</th><th class='num'>Variance</th></tr></thead><tbody><tr><td>25 Oct 2026</td><td>Night</td><td>Lowmere Cold Chain</td><td>Botaterol 5 mg inhaler</td><td class='num'>695</td><td class='num'>0</td><td class='num'>£2,015.50</td></tr><tr><td>14 Oct 2026</td><td>Early</td><td>Calder Labs</td><td>Difaolol 100 mg eye drops</td><td class='num'>352</td><td class='num'>0</td><td class='num'>£1,943.04</td></tr><tr><td>26 Feb 2026</td><td>Night</td><td>Sable Peak Biologics</td><td>Cadaformin 20 mg vials</td><td class='num'>66</td><td class='num'>0</td><td class='num'>£1,935.12</td></tr><tr><td>1 Oct 2026</td><td>Late</td><td>Calder Labs</td><td>Begapril 25 mg tablets</td><td class='num'>573</td><td class='num'>0</td><td class='num'>£1,879.44</td></tr><tr><td>19 Apr 2026</td><td>Late</td><td>Kindling API Supply</td><td>Bipacillin 20 mg vials</td><td class='num'>609</td><td class='num'>0</td><td class='num'>£1,808.73</td></tr><tr><td>23 May 2026</td><td>Late</td><td>Sable Peak Biologics</td><td>Buraformin 5 mg pre-filled syringe</td><td class='num'>27</td><td class='num'>0</td><td class='num'>£1,737.99</td></tr><tr><td>19 Jan 2026</td><td>Early</td><td>Sable Peak Biologics</td><td>Cutamab 100 mg pre-filled syringe</td><td class='num'>98</td><td class='num'>0</td><td class='num'>£1,708.14</td></tr><tr><td>2 Mar 2026</td><td>Late</td><td>Calder Labs</td><td>Doraolol 250 mg eye drops</td><td class='num'>245</td><td class='num'>0</td><td class='num'>£1,690.50</td></tr></tbody></table></details><details><summary>Shortage — largest lines</summary><table><thead><tr><th>Date</th><th>Shift</th><th>Supplier</th><th>SKU</th><th class='num'>Ordered</th><th class='num'>Received</th><th class='num'>Variance</th></tr></thead><tbody><tr><td>24 Jul 2026</td><td>Early</td><td>Otterwell Contract Manufacturing</td><td>Bocacillin 20 mg oral solution</td><td class='num'>1,100</td><td class='num'>605</td><td class='num'>£747.45</td></tr><tr><td>22 Feb 2026</td><td>Early</td><td>Pembroke Specials</td><td>Bugaterol 2.5 mg tablets</td><td class='num'>163</td><td class='num'>101</td><td class='num'>£728.50</td></tr><tr><td>17 Jun 2026</td><td>Night</td><td>Kite &amp; Lantern Wholesale</td><td>Bahapril 40 mg capsules</td><td class='num'>278</td><td class='num'>158</td><td class='num'>£715.20</td></tr><tr><td>28 Dec 2025</td><td>Night</td><td>Sable Peak Biologics</td><td>Daramab 100 mg pre-filled syringe</td><td class='num'>49</td><td class='num'>27</td><td class='num'>£715.00</td></tr><tr><td>19 Jun 2026</td><td>Early</td><td>Goldfinch Laboratories</td><td>Digaolol 500 mg eye drops</td><td class='num'>159</td><td class='num'>108</td><td class='num'>£686.97</td></tr><tr><td>14 Dec 2025</td><td>Early</td><td>Beacon Hill Medical</td><td>Bebapril 150 mg capsules</td><td class='num'>329</td><td class='num'>192</td><td class='num'>£675.41</td></tr><tr><td>8 May 2026</td><td>Early</td><td>Sable Peak Biologics</td><td>Dalamab 100 mg pre-filled syringe</td><td class='num'>94</td><td class='num'>52</td><td class='num'>£652.68</td></tr><tr><td>21 Mar 2026</td><td>Early</td><td>Quayline Distribution</td><td>Cimacaine 5 mg tablets</td><td class='num'>171</td><td class='num'>98</td><td class='num'>£630.72</td></tr></tbody></table></details><details><summary>Damage — largest lines</summary><table><thead><tr><th>Date</th><th>Shift</th><th>Supplier</th><th>SKU</th><th class='num'>Ordered</th><th class='num'>Received</th><th class='num'>Variance</th></tr></thead><tbody><tr><td>8 Aug 2026</td><td>Early</td><td>Kindling API Supply</td><td>Cidacaine 10 mg tablets</td><td class='num'>401</td><td class='num'>221</td><td class='num'>£837.00</td></tr><tr><td>23 Apr 2026</td><td>Early</td><td>Otterwell Contract Manufacturing</td><td>Cijacaine 2.5 mg capsules</td><td class='num'>186</td><td class='num'>104</td><td class='num'>£801.14</td></tr><tr><td>26 Apr 2026</td><td>Night</td><td>Lumen Vial Systems</td><td>Danamab 5 mg vials</td><td class='num'>41</td><td class='num'>24</td><td class='num'>£717.91</td></tr><tr><td>15 Aug 2026</td><td>Night</td><td>Brindle &amp; Co. Wholesale</td><td>Casaprazole 5 mg tablets</td><td class='num'>180</td><td class='num'>100</td><td class='num'>£712.00</td></tr><tr><td>6 Jun 2026</td><td>Late</td><td>Sable Peak Biologics</td><td>Busaformin 50 mg vials</td><td class='num'>31</td><td class='num'>19</td><td class='num'>£671.04</td></tr><tr><td>28 Dec 2025</td><td>Night</td><td>Elmsworth Generics</td><td>Dikaolol 150 mg eye drops</td><td class='num'>674</td><td class='num'>440</td><td class='num'>£638.82</td></tr><tr><td>21 Mar 2026</td><td>Night</td><td>Calder Labs</td><td>Botaterol 5 mg tablets</td><td class='num'>494</td><td class='num'>273</td><td class='num'>£634.27</td></tr><tr><td>15 Sep 2026</td><td>Night</td><td>Coracle Pharma</td><td>Cesacaine 150 mg tablets</td><td class='num'>1,583</td><td class='num'>943</td><td class='num'>£627.20</td></tr></tbody></table></details><details><summary>Overage — largest lines</summary><table><thead><tr><th>Date</th><th>Shift</th><th>Supplier</th><th>SKU</th><th class='num'>Ordered</th><th class='num'>Received</th><th class='num'>Variance</th></tr></thead><tbody><tr><td>22 Aug 2026</td><td>Early</td><td>Sable Peak Biologics</td><td>Bugaterol 250 mg inhaler</td><td class='num'>274</td><td class='num'>373</td><td class='num'>£703.89</td></tr><tr><td>24 Sep 2026</td><td>Early</td><td>Sable Peak Biologics</td><td>Bumaformin 40 mg pre-filled syringe</td><td class='num'>53</td><td class='num'>74</td><td class='num'>£688.17</td></tr><tr><td>2 Feb 2026</td><td>Early</td><td>Sable Peak Biologics</td><td>Dagamab 20 mg pre-filled syringe</td><td class='num'>39</td><td class='num'>54</td><td class='num'>£685.35</td></tr><tr><td>12 Oct 2026</td><td>Early</td><td>Calder Labs</td><td>Bocacillin 75 mg tablets</td><td class='num'>150</td><td class='num'>200</td><td class='num'>£655.50</td></tr><tr><td>17 Jan 2026</td><td>Late</td><td>Harrowfield Pharma</td><td>Dekaolol 100 mg eye drops</td><td class='num'>121</td><td class='num'>169</td><td class='num'>£580.80</td></tr><tr><td>15 Aug 2026</td><td>Late</td><td>Tideswell Nutrition</td><td>Dinaolol 100 mg eye drops</td><td class='num'>396</td><td class='num'>551</td><td class='num'>£565.75</td></tr><tr><td>24 Sep 2026</td><td>Early</td><td>Yarrow Medical</td><td>Dotaolol 50 mg eye drops</td><td class='num'>810</td><td class='num'>1,111</td><td class='num'>£541.80</td></tr><tr><td>7 Mar 2026</td><td>Late</td><td>Brindle &amp; Co. Wholesale</td><td>Cataprazole 5 mg tablets</td><td class='num'>731</td><td class='num'>987</td><td class='num'>£532.48</td></tr></tbody></table></details><details><summary>Paperwork Error — largest lines</summary><table><thead><tr><th>Date</th><th>Shift</th><th>Supplier</th><th>SKU</th><th class='num'>Ordered</th><th class='num'>Received</th><th class='num'>Variance</th></tr></thead><tbody><tr><td>7 Jul 2026</td><td>Night</td><td>Sable Peak Biologics</td><td>Bipacillin 150 mg vials</td><td class='num'>506</td><td class='num'>593</td><td class='num'>£354.09</td></tr><tr><td>8 Jan 2026</td><td>Late</td><td>Sable Peak Biologics</td><td>Cosasone 100 mg ointment</td><td class='num'>1,143</td><td class='num'>1,317</td><td class='num'>£320.16</td></tr><tr><td>21 Nov 2026</td><td>Late</td><td>Sable Peak Biologics</td><td>Bulaformin 100 mg vials</td><td class='num'>85</td><td class='num'>101</td><td class='num'>£308.64</td></tr><tr><td>7 Dec 2025</td><td>Night</td><td>Sable Peak Biologics</td><td>Buraformin 50 mg pre-filled syringe</td><td class='num'>37</td><td class='num'>44</td><td class='num'>£268.38</td></tr><tr><td>19 Mar 2026</td><td>Night</td><td>Lowmere Cold Chain</td><td>Buraformin 250 mg pre-filled syringe</td><td class='num'>40</td><td class='num'>46</td><td class='num'>£264.66</td></tr><tr><td>26 Feb 2026</td><td>Night</td><td>Calder Labs</td><td>Divaolol 250 mg eye drops</td><td class='num'>539</td><td class='num'>459</td><td class='num'>£200.00</td></tr><tr><td>30 Aug 2026</td><td>Early</td><td>Yarrow Medical</td><td>Cobasone 2.5 mg cream</td><td class='num'>964</td><td class='num'>1,144</td><td class='num'>£180.00</td></tr><tr><td>25 Jul 2026</td><td>Night</td><td>Amberford Nutrition</td><td>Begapril 40 mg tablets</td><td class='num'>382</td><td class='num'>421</td><td class='num'>£172.38</td></tr></tbody></table></details>
+  </div>
+</section>
+<section class="page" id="expiry">
+  <p class="eyebrow">Page 4 of 4</p>
+  <h2>Stock and expiry</h2>
+  <p class="lede">On-hand value is the signed stock ledger at 29 Nov 2026. Short-dated means expiry on or before that date plus 90 days, so expired stock is included. Rust bars are inside the 90-day line.</p>
+  <div class="kpis">
+    <div class="kpi"><span>On-hand value</span><strong>£3,851,959.15</strong><em>9,367 batches</em></div>
+    <div class="kpi"><span>Inside 90 days</span><strong>£385,930.08</strong><em>10.0% of stock value</em></div>
+    <div class="kpi"><span>Already expired</span><strong>£7,199.02</strong><em>inside the 90-day figure</em></div>
+    <div class="kpi"><span>Cold chain, short-dated</span><strong>40.9%</strong><em>cold chain is 12.8% of all stock</em></div>
+  </div>
+  <div class="card"><svg viewBox="0 0 760 260" role="img" aria-label="On-hand stock value by expiry bucket">
+<rect width="760" height="260" fill="#fbf8f3"/>
+<text x="102" y="28" text-anchor="end" font-size="12" fill="#1d1915">Expired</text>
+<rect x="110" y="16" width="1.8" height="16" fill="#8e3424" opacity="0.9"/>
+<text x="119.8" y="28" font-size="12" fill="#5e574d">£7,199.02</text>
+<text x="102" y="64" text-anchor="end" font-size="12" fill="#1d1915">1-30 days</text>
+<rect x="110" y="52" width="26.5" height="16" fill="#8e3424" opacity="0.9"/>
+<text x="144.5" y="64" font-size="12" fill="#5e574d">£103,606.70</text>
+<text x="102" y="100" text-anchor="end" font-size="12" fill="#1d1915">31-90 days</text>
+<rect x="110" y="88" width="70.5" height="16" fill="#8e3424" opacity="0.9"/>
+<text x="188.5" y="100" font-size="12" fill="#5e574d">£275,124.36</text>
+<text x="102" y="136" text-anchor="end" font-size="12" fill="#1d1915">91-180 days</text>
+<rect x="110" y="124" width="85.6" height="16" fill="#0f5c56" opacity="0.9"/>
+<text x="203.6" y="136" font-size="12" fill="#5e574d">£333,990.41</text>
+<text x="102" y="172" text-anchor="end" font-size="12" fill="#1d1915">181-365 days</text>
+<rect x="110" y="160" width="272.4" height="16" fill="#0f5c56" opacity="0.9"/>
+<text x="390.4" y="172" font-size="12" fill="#5e574d">£1,063,233.29</text>
+<text x="102" y="208" text-anchor="end" font-size="12" fill="#1d1915">Over 365 days</text>
+<rect x="110" y="196" width="530.0" height="16" fill="#0f5c56" opacity="0.9"/>
+<text x="648.0" y="208" font-size="12" fill="#5e574d">£2,068,805.37</text>
+</svg></div>
+  <div class="grid-2" style="margin-top:12px">
+    <div class="card">
+      <h3>Buckets</h3>
+      <table><thead><tr><th class="text">Bucket</th><th class="num">Units</th><th class="num">Stock value</th><th class="num">Share</th></tr></thead><tbody><tr class="hot"><td class="text">Expired</td><td class="num">1,085</td><td class="num">£7,199.02</td><td class="num">0.2%</td></tr><tr class="hot"><td class="text">1-30 days</td><td class="num">16,013</td><td class="num">£103,606.70</td><td class="num">2.7%</td></tr><tr class="hot"><td class="text">31-90 days</td><td class="num">49,766</td><td class="num">£275,124.36</td><td class="num">7.1%</td></tr><tr><td class="text">91-180 days</td><td class="num">64,652</td><td class="num">£333,990.41</td><td class="num">8.7%</td></tr><tr><td class="text">181-365 days</td><td class="num">252,712</td><td class="num">£1,063,233.29</td><td class="num">27.6%</td></tr><tr><td class="text">Over 365 days</td><td class="num">564,343</td><td class="num">£2,068,805.37</td><td class="num">53.7%</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <h3>Suppliers holding the short-dated balance</h3>
+      <table><thead><tr><th class="text">Supplier</th><th class="num">Units</th><th class="num">Short-dated value</th><th class="num">Share</th></tr></thead><tbody><tr><td class="text">Sable Peak Biologics</td><td class="num">15,148</td><td class="num">£119,906.50</td><td class="num">31.1%</td></tr><tr><td class="text">Lowmere Cold Chain</td><td class="num">7,084</td><td class="num">£40,246.14</td><td class="num">10.4%</td></tr><tr><td class="text">Lumen Vial Systems</td><td class="num">4,543</td><td class="num">£30,598.88</td><td class="num">7.9%</td></tr><tr><td class="text">Newlyn Cold Store</td><td class="num">2,117</td><td class="num">£21,940.48</td><td class="num">5.7%</td></tr><tr><td class="text">Moorland Injectables</td><td class="num">1,878</td><td class="num">£21,658.92</td><td class="num">5.6%</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="card scroll" style="margin-top:12px">
+    <h3>Largest short-dated SKUs</h3>
+    <table><thead><tr><th class="text">SKU</th><th class="text">Storage</th><th class="num">Units</th><th class="num">Stock value</th><th class="text">Nearest expiry</th></tr></thead><tbody><tr><td class="text">Cegaprazole 50 mg sachets</td><td class="text">Ambient</td><td class="num">1,934</td><td class="num">£5,095.00</td><td class="text">24 Dec 2026</td></tr><tr><td class="text">Bofacillin 150 mg capsules</td><td class="text">Ambient</td><td class="num">311</td><td class="num">£3,396.95</td><td class="text">1 Jan 2027</td></tr><tr><td class="text">Cutamab 100 mg vials</td><td class="text">Cold chain</td><td class="num">106</td><td class="num">£3,342.44</td><td class="text">22 Dec 2026</td></tr><tr><td class="text">Botaterol 50 mg inhaler</td><td class="text">Ambient</td><td class="num">1,023</td><td class="num">£2,988.15</td><td class="text">26 Dec 2026</td></tr><tr><td class="text">Cevacaine 20 mg capsules</td><td class="text">Ambient</td><td class="num">395</td><td class="num">£2,817.47</td><td class="text">18 Dec 2026</td></tr><tr><td class="text">Buvaformin 25 mg pre-filled syringe</td><td class="text">Cold chain</td><td class="num">102</td><td class="num">£2,738.88</td><td class="text">24 Nov 2026</td></tr><tr><td class="text">Bahapril 250 mg tablets</td><td class="text">Ambient</td><td class="num">173</td><td class="num">£2,517.05</td><td class="text">14 Nov 2026</td></tr><tr><td class="text">Bigazolam 10 mg tablets</td><td class="text">Ambient</td><td class="num">570</td><td class="num">£2,360.04</td><td class="text">4 Nov 2026</td></tr></tbody></table>
+  </div>
+  <footer class="note">Goods-in fields on the receipt — variance reason, shift, expiry and unit cost — are simulated. The HTML does not call a database; the numbers were written in from the PostgreSQL reconciliation.</footer>
+</section>
+</main>
+
+</body>
+</html>

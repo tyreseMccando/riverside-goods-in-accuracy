@@ -1,0 +1,64 @@
+table ReportParameters
+	lineageTag: 7cf81533-e728-46a4-bc1a-59060788636c
+
+	column as_of_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8999a50c-f596-45e2-a80d-1b1a79872ffb
+		summarizeBy: none
+		sourceColumn: as_of_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column period_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3717ed25-c1a7-46bd-a03e-bec4b529854f
+		summarizeBy: none
+		sourceColumn: period_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column period_end
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 53904708-5165-47c7-9da9-6adf7d98da3a
+		summarizeBy: none
+		sourceColumn: period_end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column short_dated_days
+		dataType: int64
+		formatString: 0
+		lineageTag: bbffd875-bf62-4caf-942b-e1de8b723c4b
+		summarizeBy: none
+		sourceColumn: short_dated_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_code
+		dataType: string
+		lineageTag: 7ff9196c-7a99-47a0-ac51-5da452dc2bb8
+		summarizeBy: none
+		sourceColumn: site_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReportParameters = m
+		mode: import
+		source =
+			let
+			Source = Csv.Document(File.Contents(DataFolder & "report_parameters.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Promoted, {{"as_of_date", type datetime}, {"period_start", type datetime}, {"period_end", type datetime}, {"short_dated_days", Int64.Type}, {"site_code", type text}})
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

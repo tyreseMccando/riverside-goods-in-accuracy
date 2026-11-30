@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Riverside"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c568aaef-16fe-4d00-9502-0e764599d6a7"
+  }
+}

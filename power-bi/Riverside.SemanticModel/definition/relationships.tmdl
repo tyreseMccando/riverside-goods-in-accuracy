@@ -1,0 +1,38 @@
+relationship PurchaseOrders_supplier
+	fromColumn: PurchaseOrders.supplier_id
+	toColumn: Suppliers.supplier_id
+
+relationship PurchaseOrders_sku
+	fromColumn: PurchaseOrders.sku_id
+	toColumn: Skus.sku_id
+
+relationship Receipts_po_line
+	fromColumn: Receipts.po_line_id
+	toColumn: PurchaseOrders.po_line_id
+
+relationship StockMovements_sku
+	fromColumn: StockMovements.sku_id
+	toColumn: Skus.sku_id
+
+relationship StockMovements_supplier
+	fromColumn: StockMovements.supplier_id
+	toColumn: Suppliers.supplier_id
+
+relationship Receipts_received_date
+	fromColumn: Receipts.received_date
+	toColumn: Dates.Date
+
+relationship PurchaseOrders_order_date
+	fromColumn: PurchaseOrders.order_date
+	toColumn: Dates.Date
+	isActive: false
+
+relationship PurchaseOrders_expected_date
+	fromColumn: PurchaseOrders.expected_date
+	toColumn: Dates.Date
+	isActive: false
+
+relationship StockMovements_movement_date
+	fromColumn: StockMovements.movement_date
+	toColumn: Dates.Date
+	isActive: false

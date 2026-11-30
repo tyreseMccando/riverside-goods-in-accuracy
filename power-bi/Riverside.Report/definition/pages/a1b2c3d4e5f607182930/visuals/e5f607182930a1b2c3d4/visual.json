@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "e5f607182930a1b2c3d4",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "height": 130,
+    "width": 290,
+    "tabOrder": 24
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Receipt Lines"
+                }
+              },
+              "queryRef": "Measures.Receipt Lines",
+              "nativeQueryRef": "Receipt Lines"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+expression DataFolder =
+		"C:\\inbound-accuracy\\data\\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: dab7bd49-8acb-42b0-a833-32e9777ddb9b
+
+	annotation PBI_ResultType = Text

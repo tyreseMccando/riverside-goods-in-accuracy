@@ -1,0 +1,95 @@
+table PurchaseOrders
+	lineageTag: 266c2f2d-291a-4291-afe6-7cb8c07fb1ff
+
+	column po_line_id
+		dataType: string
+		isKey
+		lineageTag: cad78c04-e101-428f-9769-e6d0db0c3b78
+		summarizeBy: none
+		sourceColumn: po_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_number
+		dataType: string
+		lineageTag: 69f350f9-aa93-427e-9890-bfa73b24babe
+		summarizeBy: none
+		sourceColumn: po_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: dd74acb6-1b8d-44a1-b201-69a66e08c51b
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_id
+		dataType: string
+		lineageTag: 8fc49cd7-9ed1-4ec3-943d-8770ec2ee9ad
+		summarizeBy: none
+		sourceColumn: sku_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_code
+		dataType: string
+		lineageTag: 0f88ae2b-743d-4962-ba7f-b952565dcc8c
+		summarizeBy: none
+		sourceColumn: site_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3f91d571-27a4-418b-9807-ac37256f302b
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column expected_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fd69ae53-197a-4340-b639-d40ce45f43d4
+		summarizeBy: none
+		sourceColumn: expected_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column qty_ordered
+		dataType: int64
+		formatString: #,0
+		lineageTag: e3a3af37-4d7b-44a0-80c2-776a54909eb5
+		summarizeBy: sum
+		sourceColumn: qty_ordered
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost_gbp
+		dataType: double
+		formatString: "£"#,0.00
+		lineageTag: 413c57c1-4181-4ff4-9678-1d18446198a8
+		summarizeBy: none
+		sourceColumn: unit_cost_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PurchaseOrders = m
+		mode: import
+		source =
+			let
+			Source = Csv.Document(File.Contents(DataFolder & "purchase_orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Promoted, {{"po_line_id", type text}, {"po_number", type text}, {"supplier_id", type text}, {"sku_id", type text}, {"site_code", type text}, {"order_date", type datetime}, {"expected_date", type datetime}, {"qty_ordered", Int64.Type}, {"unit_cost_gbp", type number}})
+			in
+				Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,52 @@
+Period 30 November 2025 to 29 November 2026
+Receipts 15,000  conforming 14,038  accuracy 93.6% (0.9359)
+Leakage £241,733.22  whole £241,733  on ordered £11,527,925.87  rate 2.1%
+Never arrived 350 lines  £194,791.49  open 120
+PO lines 15,470  movements 104,482  weeks 53
+Top 3 share 46.7% (0.4674)  value £112,986.76  lines 20.1%
+  Sable Peak Biologics: value £54,033.62  acc 87.5%  volume rank 1  value rank 1  lines 1636
+  Calder Labs: value £41,774.83  acc 80.9%  volume rank 3  value rank 2  lines 738
+  Harrowfield Pharma: value £17,178.31  acc 87.6%  volume rank 8  value rank 3  lines 643
+Reasons by value:
+  wrong item: lines 126 (13.1%)  value £94,996.81 (39.3%)  cumulative 39.3%
+  shortage: lines 338 (35.1%)  value £68,555.63 (28.4%)  cumulative 67.7%
+  damage: lines 225 (23.4%)  value £46,308.37 (19.2%)  cumulative 86.8%
+  overage: lines 112 (11.6%)  value £23,536.51 (9.7%)  cumulative 96.6%
+  paperwork error: lines 161 (16.7%)  value £8,335.90 (3.5%)  cumulative 100.0%
+Shifts:
+  Early: lines 7557 (50.4%)  acc 96.4%  value £80,338.49 (33.2%)
+  Late: lines 5003 (33.4%)  acc 94.2%  value £73,513.83 (30.4%)
+  Night: lines 2440 (16.3%)  acc 83.4%  value £87,880.90 (36.4%)
+Night damage+paperwork £35,304.66
+Stock £3,851,959.15  short-dated £385,930.08 (10.0%)  expired £7,199.02
+  Expired: units 1085  £7,199.02 (0.2%)
+  1-30 days: units 16013  £103,606.70 (2.7%)
+  31-90 days: units 49766  £275,124.36 (7.1%)
+  91-180 days: units 64652  £333,990.41 (8.7%)
+  181-365 days: units 252712  £1,063,233.29 (27.6%)
+  Over 365 days: units 564343  £2,068,805.37 (53.7%)
+Cold stock share 12.8%  cold share of short-dated 40.9%
+Short-dated suppliers:
+  Sable Peak Biologics: £119,906.50  units 15148
+  Lowmere Cold Chain: £40,246.14  units 7084
+  Lumen Vial Systems: £30,598.88  units 4543
+  Newlyn Cold Store: £21,940.48  units 2117
+  Moorland Injectables: £21,658.92  units 1878
+Inbound remaining life <= 90 days: 968 lines  ordered value £757,268.20
+  Sable Peak Biologics: 376 lines  £298,301.10
+  Lowmere Cold Chain: 116 lines  £91,393.95
+  Lumen Vial Systems: 61 lines  £51,727.23
+  Newlyn Cold Store: 63 lines  £46,623.13
+  Marlowe Steriles: 54 lines  £37,616.55
+Last 13 w/c 31 Aug 2026: acc 92.6%  leak £77,713.42  rate 2.5%
+Prior 13 w/c 1 Jun 2026: acc 93.6%  leak £53,610.55  rate 2.1%
+Worst week in last 13: w/c 28 Sep 2026  £9,478.68  acc 91.9%
+Final week rolling 4w variance rate 2.4%  wow variance -£4,021.01
+Areas:
+  Endocrine: £32,667.57 (13.5%)
+  Ophthalmology: £29,496.05 (12.2%)
+  Analgesia: £29,295.63 (12.1%)
+  Biologics: £28,139.52 (11.6%)
+Volume rank 1 vs a small weak supplier:
+  busiest Sable Peak Biologics acc 87.5% value £54,033.62 value-rank 1
+  small-weak Brindle & Co. Wholesale lines 51 acc 68.6% value £6,207.60

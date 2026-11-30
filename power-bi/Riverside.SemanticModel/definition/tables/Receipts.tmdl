@@ -1,0 +1,103 @@
+table Receipts
+	lineageTag: 301d936f-f54b-4455-be18-83c6cca1d80f
+
+	column receipt_line_id
+		dataType: string
+		lineageTag: d902aa5c-728c-480f-83b3-df08c68a10b6
+		summarizeBy: none
+		sourceColumn: receipt_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column receipt_number
+		dataType: string
+		lineageTag: 8791925e-d5e9-411b-ba0f-d0235d1b8e70
+		summarizeBy: none
+		sourceColumn: receipt_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_line_id
+		dataType: string
+		lineageTag: 6427f6aa-40c1-4d38-8dce-7acd81bcdddf
+		summarizeBy: none
+		sourceColumn: po_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ffce35e9-3b90-4e23-94e0-73b7b2733c2a
+		summarizeBy: none
+		sourceColumn: received_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shift
+		dataType: string
+		lineageTag: 6657d9f7-419c-4ec1-8dfc-96f402d92cac
+		summarizeBy: none
+		sourceColumn: shift
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_received
+		dataType: int64
+		formatString: #,0
+		lineageTag: 49863a04-04a0-4c7c-85b4-077896e43935
+		summarizeBy: sum
+		sourceColumn: qty_received
+
+		annotation SummarizationSetBy = Automatic
+
+	column variance_reason
+		dataType: string
+		lineageTag: b276f0d8-02d0-4f0a-a3c4-984e35a74bba
+		summarizeBy: none
+		sourceColumn: variance_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column expiry_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fb5af0b3-8623-4faf-b2cb-c8222c9946a9
+		summarizeBy: none
+		sourceColumn: expiry_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column batch_number
+		dataType: string
+		lineageTag: d8d68f17-78a1-4939-8501-76a4ab8a643d
+		summarizeBy: none
+		sourceColumn: batch_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost_gbp
+		dataType: double
+		formatString: "£"#,0.00
+		lineageTag: 6cec52d0-ba12-4ea6-ac5b-0716bcabdd22
+		summarizeBy: none
+		sourceColumn: unit_cost_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Receipts = m
+		mode: import
+		source =
+			let
+			Source = Csv.Document(File.Contents(DataFolder & "receipts.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			Typed = Table.TransformColumnTypes(Promoted, {{"receipt_line_id", type text}, {"receipt_number", type text}, {"po_line_id", type text}, {"received_date", type datetime}, {"shift", type text}, {"qty_received", Int64.Type}, {"variance_reason", type text}, {"expiry_date", type datetime}, {"batch_number", type text}, {"unit_cost_gbp", type number}}),
+			Blanks = Table.ReplaceValue(Typed, "", null, Replacer.ReplaceValue, {"variance_reason"})
+			in
+				Blanks
+
+	annotation PBI_ResultType = Table
