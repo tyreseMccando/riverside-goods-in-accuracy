@@ -318,7 +318,17 @@ Portfolio bullets for Tyrese Mccando, in the usual shape: what was analysed, the
 
 
 def write_readme(kpis: dict) -> None:
-    text = f"""# Riverside DC — inbound accuracy
+    text = f"""# Riverside DC goods-in accuracy
+
+What goods-in gaps cost a simulated pharmaceutical distribution centre, where they start, and which suppliers and shifts to act on first.
+
+![Overview](./docs/preview.png)
+
+![Suppliers](./docs/suppliers.png)
+
+![Discrepancies](./docs/discrepancies.png)
+
+![Expiry](./docs/expiry.png)
 
 **Business question.** What is inbound non-conformance costing a simulated pharmaceutical distribution centre, where does it originate, and which suppliers and shifts should we act on first?
 
@@ -353,6 +363,7 @@ PostgreSQL 16 is what this project was reconciled on. The check drops and recrea
 | `sql/schema.sql` | PostgreSQL tables. |
 | `analysis/run_measures.py` | Generates the extract, runs the measures, reconciles SQL, writes the pages. |
 | `dashboard/dashboard.html` | Self-contained four-page dashboard. Open it in a browser. It does not call a server. |
+| `docs/` | Screenshots of the four dashboard pages, shown above. |
 | `dashboard/measures.dax` | DAX for a Power BI model of the same tables. |
 | `data/` | The synthetic CSVs and the simulation notes. |
 | `outputs/` | KPI JSON, CSV extracts, and the SQL result sets used in the check. |
@@ -382,7 +393,9 @@ Receipt columns that are the simulated goods-in layer: `shift`, `variance_reason
 
 ## Power BI
 
-Power BI Desktop is not available on this machine, so there is no `.pbix` in this project. `dashboard/measures.dax` is the measure source for a model whose tables are the CSVs (relationships are described at the top of the file). Those DAX measures have not been executed. `dashboard/dashboard.html` is the viewable four-page pack. It was written from the same figures the PostgreSQL check agreed with `analysis/measures.py`. It is a self-contained HTML file: charts are inline SVG, and it does not fetch data.
+Power BI Desktop is not available on this machine, so there is no `.pbix` and the measures have not been calculated inside Power BI. The model is written as a Power BI project at `power-bi/Riverside.pbip`: the six CSV tables, the date table, the relationships, and the DAX from `dashboard/measures.dax`. `dashboard/dashboard.html` is the viewable four-page pack. It was written from the same figures the PostgreSQL check agreed with `analysis/measures.py`. It is a self-contained HTML file: charts are inline SVG, and it does not fetch data.
+
+Open `power-bi/Riverside.pbip` in Power BI Desktop on Windows. In Power Query, set the `DataFolder` parameter to the folder that contains these CSVs (the default is `C:\\inbound-accuracy\\data\\`), then refresh. The cards should show 15,000 receipt lines, accuracy 93.59%, leakage £241,733.22, and short-dated exposure 10.02%. File, Save as, writes the `.pbix`.
 
 ## Verification
 
