@@ -330,6 +330,10 @@ What goods-in gaps cost a simulated pharmaceutical distribution centre, where th
 
 ![Expiry](./docs/expiry.png)
 
+## Live
+
+- [Open the dashboard](https://tyresemccando.github.io/riverside-goods-in-accuracy/)
+
 **Business question.** What is inbound non-conformance costing a simulated pharmaceutical distribution centre, where does it originate, and which suppliers and shifts should we act on first?
 
 **Answer, from the reconciled measures.** Receipt accuracy is {pct(kpis['receipt_accuracy'], 2)} on {comma(kpis['receipt_lines_n'])} lines. Annual leakage is **{gbp(kpis['annual_leakage'])}**, which is {pct(kpis['variance_rate'], 2)} of {gbp(kpis['ordered_value'])} receipted. {kpis['top3'][0]['supplier_name']}, {kpis['top3'][1]['supplier_name']} and {kpis['top3'][2]['supplier_name']} account for **{pct(kpis['top3_share'])}** of that variance value ({gbp(kpis['top3_value'])}). Night handles {pct(kpis['night']['line_share'])} of lines and {pct(kpis['night']['value_share'])} of the value. {pct(kpis['short_dated_share'], 2)} of on-hand stock value, {gbp(kpis['short_dated_value'])}, expires within 90 days.

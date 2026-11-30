@@ -10,6 +10,10 @@ What goods-in gaps cost a simulated pharmaceutical distribution centre, where th
 
 ![Expiry](./docs/expiry.png)
 
+## Live
+
+- [Open the dashboard](https://tyresemccando.github.io/riverside-goods-in-accuracy/)
+
 **Business question.** What is inbound non-conformance costing a simulated pharmaceutical distribution centre, where does it originate, and which suppliers and shifts should we act on first?
 
 **Answer, from the reconciled measures.** Receipt accuracy is 93.59% on 15,000 lines. Annual leakage is **£241,733.22**, which is 2.10% of £11,527,925.87 receipted. Sable Peak Biologics, Calder Labs and Harrowfield Pharma account for **46.7%** of that variance value (£112,986.76). Night handles 16.3% of lines and 36.4% of the value. 10.02% of on-hand stock value, £385,930.08, expires within 90 days.
